@@ -30,6 +30,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <link rel="stylesheet" href="css/marketing.css?v=20260923h">
+  <style>
+    .pp-videos { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 32px; margin: 0 0 64px; }
+    .pp-videos figure { margin: 0; text-align: center; flex: 0 1 280px; max-width: min(280px, 70vw); }
+    .pp-videos video { display: block; margin: 0 auto; width: min(280px, 70vw); height: auto; border-radius: 28px; background: #000; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .pp-videos figcaption { margin-top: 16px; color: #555; font-size: .875rem; line-height: 1.5; }
+    .pp-videos figcaption strong { display: block; color: #1a2238; font-size: 1rem; margin-bottom: 2px; }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config-loader.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L426ZMNKFK"></script>
@@ -144,6 +151,36 @@
         <img src="images/mkt_americano_live.png" alt="Final standings table with points, wins and medal icons after a Mexicano session" width="280" height="608" loading="lazy">
       </div>
     </section>
+
+    <section class="mkt-feature reverse" id="live-activities">
+      <div class="mkt-feature-copy">
+        <h2>Your court on your Lock Screen</h2>
+        <p>On iPhone, a live Americano sits on your Lock Screen and in the Dynamic Island. It shows the round, your court, your partner and who you're playing. Once your score is in, you see it there too, with your points and your place in the table.</p>
+        <p>Each round it moves on to your next court and partner, so nobody is crowding round the organiser's phone. When the last round is in, it tells you where you finished.</p>
+      </div>
+      <div class="mkt-phone">
+        <img src="images/mkt_live_activity_lock.jpg" alt="iPhone Lock Screen showing Round 4 of 7 of Albion Americano: Court 2 with Zara, versus Priya and George, score 16 to 8, 56 points" width="280" height="608" loading="lazy">
+      </div>
+    </section>
+
+    <section class="mkt-feature">
+      <div class="mkt-feature-copy">
+        <h2>A glance at the Dynamic Island</h2>
+        <p>Your court number stays at the top of the screen while you use other apps. Touch and hold it for your partner, your opponents, your points and your place.</p>
+      </div>
+      <div class="mkt-phone">
+        <img src="images/mkt_live_activity_island.jpg" alt="Expanded Dynamic Island showing Round 4 of 7, Court 2 with Zara, versus Priya and George, 40 points, 1st of 8" width="280" height="608" loading="lazy">
+      </div>
+    </section>
+
+    <div class="pp-videos">
+      <figure>
+        <video width="280" height="498" controls playsinline muted preload="none" poster="images/mkt_video_live_activities_poster.jpg" aria-label="Video: a live Americano on the iPhone Lock Screen and Dynamic Island">
+          <source src="images/mkt_video_live_activities.mp4" type="video/mp4">
+        </video>
+        <figcaption><strong>Your Americano on your Lock Screen</strong>Court, partner, score and place, round by round.</figcaption>
+      </figure>
+    </div>
 
     <section class="mkt-spotlight" aria-labelledby="board-heading">
       <h2 id="board-heading">Share a board without an account</h2>
