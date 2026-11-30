@@ -254,6 +254,9 @@ function tvPodiumHtml(spots) {
 
 function tvCourtsHtml(cards) {
     const n = cards.length;
+    // Three courts stack as full-width rows (court, pair, VS, pair left to right),
+    // which leaves room for long names. Other counts keep the 1, 2 or 3-wide grids.
+    if (n === 3) return `<div class="tv-courts tv-courts-rows">${cards.join('')}</div>`;
     const cols = n <= 1 ? 1 : n <= 4 ? 2 : 3;
     const rows = Math.ceil(n / cols);
     const scale = rows <= 1 ? (cols === 3 ? 1 : 1.3) : rows === 2 ? 0.9 : 0.68;
@@ -752,8 +755,9 @@ function americanoTvPages(data = americanoDetailData) {
     const fixtures = round?.fixtures || [];
     const pages = [];
 
-    const courtsPage = () => {
-        const cards = fixtures.map((f, i) => {
+    // Court cards for one round. Sitting-out players only matter for the round being played.
+    const roundCards = (rd, withBench) => () => {
+        const cards = (rd.fixtures || []).map((f, i) => {
             const played = f.team1_score != null;
             const s1 = played ? f.team1_score : null;
             const s2 = played ? pointsToWin - f.team1_score : null;
@@ -764,22 +768,24 @@ function americanoTvPages(data = americanoDetailData) {
                     { people: americanoTvPeople(f.team2), score: s2, state: state(s2, s1) }
                 ]);
         });
-        const sitting = americanoTvPeople(round.sitting_out);
+        const sitting = withBench ? americanoTvPeople(rd.sitting_out) : [];
         const bench = sitting.length ? `<div class="tv-bench tv-rise" style="--i:${cards.length * 2}">
             <span class="tv-bench-label">Sitting out</span>
             ${sitting.map(p => `<span class="tv-bench-player">${tvAvatar(p.name, p.id)}${tvEsc(p.name)}</span>`).join('')}
         </div>` : '';
         return tvCourtsHtml(cards) + bench;
     };
-    const fixtureIds = fixtures.flatMap(f => [...americanoTvPeople(f.team1), ...americanoTvPeople(f.team2)].map(p => p.id))
-        .concat(americanoTvPeople(round?.sitting_out).map(p => p.id));
+    const courtsPage = roundCards(round || {}, true);
+    const roundIds = rd => (rd?.fixtures || []).flatMap(f => [...americanoTvPeople(f.team1), ...americanoTvPeople(f.team2)].map(p => p.id));
+    const fixtureIds = roundIds(round).concat(americanoTvPeople(round?.sitting_out).map(p => p.id));
+    // The latest round with every court scored: what the results screen shows.
+    const lastDone = [...(live.rounds || [])]
+        .filter(rd => (rd.fixtures || []).length && rd.fixtures.every(f => f.team1_score != null))
+        .sort((a, b) => (b.round_number || 0) - (a.round_number || 0))[0];
 
     if (s.status === 'completed' && rows.length >= 3) {
         const top = rows.slice(0, 3);
         pages.push({ key: 'podium', label: 'Winners', now: 'Final podium', ids: top.map(r => r.id), html: () => tvPodiumHtml(top) });
-    }
-    if (s.status !== 'completed' && fixtures.length) {
-        pages.push({ key: 'courts', label: `Round ${round.round_number || s.current_round || 1}`, now: 'On court', ids: fixtureIds, html: courtsPage });
     }
     const tableLabel = s.status === 'completed' ? 'Final table' : 'Table';
     for (let start = 0; start < Math.max(rows.length, 1); start += AFS_PAGE_SIZE) {
@@ -796,6 +802,18 @@ function americanoTvPages(data = americanoDetailData) {
     }
     if (s.status === 'completed' && fixtures.length) {
         pages.push({ key: 'courts', label: 'Last round', now: 'Last round', ids: fixtureIds, html: courtsPage });
+    }
+    if (s.status !== 'completed') {
+        // Live: table, then who is on court, then how the last finished round went.
+        // If the round on court is itself finished, the results screen covers it.
+        const roundNo = round?.round_number || s.current_round || 1;
+        const roundDone = !!lastDone && lastDone === round;
+        if (fixtures.length && !roundDone) {
+            pages.push({ key: 'courts', label: `Round ${roundNo}`, now: 'On court', ids: fixtureIds, html: courtsPage });
+        }
+        if (lastDone) {
+            pages.push({ key: 'results', label: `Round ${lastDone.round_number} results`, now: `Round ${lastDone.round_number} results`, ids: roundIds(lastDone), html: roundCards(lastDone, false) });
+        }
     }
     pages.forEach(page => { page.header = () => americanoTvHeader(data); });
     return pages;

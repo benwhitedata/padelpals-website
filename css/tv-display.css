@@ -391,6 +391,23 @@ html.tv-open { font-size: min(calc(100vh / 67.5), calc(100vw / 120)); }
     background: var(--tv-fill);
 }
 .tv-court.tv-court-done::before { background: rgba(var(--tv-ink-rgb), 0.25); }
+/* Three courts: one full-width row each, so long names have room. */
+.tv-courts-rows {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+}
+.tv-courts-rows .tv-court {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2.4rem;
+    padding: 1.2rem 2.4rem 1.2rem 2.8rem;
+}
+.tv-courts-rows .tv-court-head { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+.tv-courts-rows .tv-court-note { display: none; }
+.tv-courts-rows .tv-team { gap: 1.1rem; }
+.tv-courts-rows .tv-vs { flex-direction: column; gap: 0.5rem; }
+.tv-courts-rows .tv-vs::before, .tv-courts-rows .tv-vs::after { flex: none; width: 0.15rem; height: 1.4rem; }
 .tv-court-head {
     display: flex;
     align-items: center;
