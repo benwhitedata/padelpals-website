@@ -6,56 +6,185 @@
 <title>Americano | Padel Pals</title>
 <meta name="robots" content="noindex">
 <!--WORKER_HEAD-->
+<!--
+  Served by the Cloudflare Worker at padelpals.app/americano/{token}, under a CSP
+  that allows only inline styles and scripts, the Supabase host and https images.
+  So everything is inline, every link and image is absolute, and fonts fall back
+  to the system stack if Google Fonts is blocked.
+
+  Pre-start stages use the marketing look (css/marketing.css tokens).
+  Live and finished stages use the big-screen TV look (css/tv-display.css),
+  themed with the club's colours through the same contrast rules as js/tv-display.js.
+-->
 <style>
-:root{--yellow:#F6C915;--yellow-ink:#1a1505;--navy:#1F2A5C;--navy-900:#1A2238;--surface:#F6F5F5;--card:#fff;--text:#1A2238;--sub:#555;--line:#e3e3e8;--chip:#E8EBF5;--green:#34C759}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface:#0B0B0C;--card:#1C1C1E;--text:#fff;--sub:#AEAEB2;--line:#3A3A3C;--chip:#2C2C2E}}
+:root{
+  --pp-navy:#1a2238;--pp-blue:#2a3990;--pp-accent:#4A90E2;--pp-bg:#F6F5F5;--pp-ink:#333;--pp-muted:#555;
+  --gold:#F6C915;--gold-ink:#1a1505;
+  --bg:var(--pp-bg);--card:#fff;--ink:var(--pp-ink);--head:var(--pp-navy);--muted:var(--pp-muted);
+  --line:#e3e6ee;--chip:#fff;--chip-line:#d0d5dd;--eyebrow:var(--pp-accent);--shadow:0 2px 10px rgba(0,0,0,.06);
+  /* TV look: set from the club's colours by the script. */
+  --tv-primary:#6BB6FF;--tv-primary-rgb:107,182,255;--tv-fill:#6BB6FF;--tv-bg:#1A2238;
+  --tv-ink:#fff;--tv-ink-rgb:255,255,255;--tv-gold:#FFD24A;--tv-silver:#D5DCE4;--tv-bronze:#D9925B;
+  --tv-shadow-a:.35;
+}
+.tv-light-vars{
+  --tv-ink:#111827;--tv-ink-rgb:17,24,39;--tv-gold:#9A6B00;--tv-silver:#5F6B7A;--tv-bronze:#A4531A;--tv-shadow-a:.12;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0B0C;--card:#1C1C1E;--ink:#fff;--head:#fff;--muted:#AEAEB2;--line:#3A3A3C;--chip:#2C2C2E;--chip-line:#3A3A3C;--eyebrow:#6BB6FF;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0B0C;--card:#1C1C1E;--ink:#fff;--head:#fff;--muted:#AEAEB2;--line:#3A3A3C;--chip:#2C2C2E;--chip-line:#3A3A3C;--eyebrow:#6BB6FF;--shadow:none;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--text);font-family:Montserrat,Arial,Helvetica,sans-serif;line-height:1.45}
-main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-.brand{font-weight:800;letter-spacing:.02em;color:var(--navy);font-size:14px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{color:#fff}}
-.club{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:14px;font-weight:600}
-.club img{width:28px;height:28px;border-radius:6px;object-fit:cover}
-h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
-.when{font-size:17px;font-weight:600}
-.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 12px;background:var(--chip);color:var(--text)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{background:var(--chip);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
-.chips small{font-weight:500;color:var(--sub)}
-.big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#4A90E2}
-.app{border:2px solid var(--yellow)}
-.app h2{margin:0 0 6px;font-size:20px}
-.app p{margin:0 0 4px;color:var(--sub)}
-.cta{display:block;text-align:center;background:var(--yellow);color:var(--yellow-ink);font-weight:800;font-size:17px;border-radius:999px;padding:14px;text-decoration:none;margin-top:14px}
-.stores{display:flex;gap:10px;margin-top:10px}
-.stores a{flex:1;text-align:center;background:#000;color:#fff;border-radius:10px;padding:12px 6px;font-weight:700;font-size:14px;text-decoration:none}
-.openapp{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--sub)}
-.openapp a{color:var(--text);font-weight:700}
-.note{color:var(--sub);font-size:13px;margin-top:8px}
-.badge.live{background:var(--green);color:#06230f}
-.rounds{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-table.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);text-align:left;padding:4px 6px}
-.tbl td{padding:9px 6px;border-top:1px solid var(--line)}
-.tbl .n{text-align:right}.tbl tr.lead td{font-weight:800}
-.fx{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.fx:first-of-type{border-top:0}.fx .who{flex:1}.fx .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fx .ct{color:var(--sub);font-size:12px}
-.rh{font-size:12px;font-weight:700;color:var(--sub);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em}
-.sit{color:var(--sub);font-size:13px;margin-top:6px}
-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Montserrat,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,Helvetica,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ── Brand bar (the site's white nav, without the menu) ── */
+.bar{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);position:sticky;top:0;z-index:10}
+.bar-in{max-width:1100px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:8px}
+.logo span{font-weight:700;font-size:1.3rem;color:#4A90E2}
+.bar-cta{background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:.9rem;text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar{background:#1C1C1E;box-shadow:0 1px 0 #3A3A3C}}
+:root[data-theme="dark"] .bar{background:#1C1C1E;box-shadow:0 1px 0 #3A3A3C}
+
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+
+/* ── Marketing look (pre-start) ── */
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow);margin:0 0 8px}
+.eyebrow img{width:22px;height:22px;border-radius:5px;object-fit:cover}
+h1.title{color:var(--head);font-size:clamp(1.6rem,6vw,2.25rem);line-height:1.2;font-weight:700;margin:0 0 6px}
+.when{font-size:1.05rem;font-weight:600;color:var(--head)}
+.meta{color:var(--muted);font-size:.875rem;margin-top:2px}
+.status{display:inline-block;margin-top:14px;padding:6px 12px;border:1px solid var(--chip-line);border-radius:6px;background:var(--chip);font-size:.8rem;font-weight:700;color:var(--head)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.card h2{color:var(--head);font-size:1.125rem;margin:0 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.pills li{padding:6px 12px;background:var(--chip);border:1px solid var(--chip-line);border-radius:6px;font-weight:600;font-size:.9rem;color:var(--head)}
+.pills small{font-weight:500;color:var(--muted)}
+.big{font-size:2rem;font-weight:800;color:var(--head);font-variant-numeric:tabular-nums;line-height:1.2}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:12px}
+.track i{display:block;height:100%;background:var(--pp-accent)}
+.note{color:var(--muted);font-size:.875rem;margin:10px 0 0}
+
+/* ── App block: the one gold thing ── */
+.app{background:linear-gradient(135deg,var(--pp-navy) 0%,var(--pp-blue) 100%);color:#fff;border-radius:16px;padding:24px 20px;margin:22px 0;text-align:center}
+.app h2{color:#fff;font-size:1.35rem;margin:0 0 6px}
+.app p{margin:0 auto;max-width:420px;opacity:.92;font-size:.95rem}
+.app .go{display:block;max-width:360px;margin:18px auto 0;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:1.05rem;border-radius:999px;padding:14px;text-decoration:none}
+.stores{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.stores img{height:44px;width:auto;display:block}
+.stores a.play img{height:64px;margin:-10px 0}
+.app .open{margin-top:10px;font-size:.875rem;opacity:.9}
+.app .open a{color:#fff;font-weight:700}
+
+/* ── TV look (live and finished) ── */
+body.tv{background:var(--tv-bg);color:var(--tv-ink);font-variant-numeric:tabular-nums}
+body.tv .bar{background:rgba(0,0,0,.25);box-shadow:none;backdrop-filter:blur(8px)}
+body.tv.tv-light-vars .bar{background:rgba(255,255,255,.7)}
+body.tv .logo span{color:var(--tv-ink)}
+.backdrop{position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+  radial-gradient(40rem 28rem at 90% -10%,rgba(var(--tv-primary-rgb),.16),transparent 70%),
+  radial-gradient(34rem 26rem at -10% 110%,rgba(var(--tv-primary-rgb),.09),transparent 70%)}
+.strip{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.tv-logo{width:56px;height:56px;flex-shrink:0;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:rgba(var(--tv-ink-rgb),.08);box-shadow:0 6px 20px rgba(0,0,0,var(--tv-shadow-a));font-weight:900;font-size:1.3rem;color:var(--tv-primary)}
+.tv-logo img{width:84%;height:84%;object-fit:contain}
+.tv-club{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--tv-ink-rgb),.62)}
+.tv-title{margin:2px 0 0;font-size:clamp(1.5rem,6vw,2.1rem);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.tv-status{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:12px;font-size:.95rem}
+.tv-stage{color:var(--tv-primary);font-weight:800;text-transform:uppercase;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px}
+.tv-stage.live::before{content:'';width:10px;height:10px;border-radius:50%;background:#FF3B30;align-self:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.7)}70%{box-shadow:0 0 0 10px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+@media (prefers-reduced-motion:reduce){.tv-stage.live::before{animation:none}}
+.tv-detail{font-weight:600}
+.tv-progress{margin-top:10px;height:6px;border-radius:6px;background:rgba(var(--tv-ink-rgb),.14);overflow:hidden}
+.tv-progress span{display:block;height:100%;border-radius:inherit;background:var(--tv-fill)}
+.sec{margin:26px 0 10px;font-size:.85rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tv-primary);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec span{font-size:.8rem;font-weight:600;letter-spacing:.02em;text-transform:none;color:rgba(var(--tv-ink-rgb),.62)}
+
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 8px;border-radius:12px;background:rgba(var(--tv-ink-rgb),.08);min-width:0}
+.tv-light-vars .row,.tv-light-vars .court,.tv-light-vars .bench{box-shadow:0 1px 5px rgba(17,24,39,.07);background:rgba(17,24,39,.045)}
+.rank{width:26px;flex-shrink:0;text-align:center;font-weight:800;font-size:1.05rem;color:rgba(var(--tv-ink-rgb),.62)}
+.row.top-1{background:linear-gradient(90deg,rgba(255,210,74,.26),rgba(var(--tv-ink-rgb),.08))}
+.row.top-2{background:linear-gradient(90deg,rgba(213,220,228,.2),rgba(var(--tv-ink-rgb),.08))}
+.row.top-3{background:linear-gradient(90deg,rgba(217,146,91,.22),rgba(var(--tv-ink-rgb),.08))}
+.row.top-1 .rank{color:var(--tv-gold)}.row.top-2 .rank{color:var(--tv-silver)}.row.top-3 .rank{color:var(--tv-bronze)}
+.av{--av:34px;width:var(--av);height:var(--av);flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--av)*.36);font-weight:800;letter-spacing:.02em;color:var(--tv-ink);background:rgba(var(--tv-primary-rgb),.22);box-shadow:0 0 0 2px rgba(var(--tv-ink-rgb),.08)}
+.av.ring-1{box-shadow:0 0 0 2.5px var(--tv-gold)}.av.ring-2{box-shadow:0 0 0 2.5px var(--tv-silver)}.av.ring-3{box-shadow:0 0 0 2.5px var(--tv-bronze)}
+.pair{display:flex;flex-shrink:0}.pair .av{--av:30px;box-shadow:0 0 0 2px var(--tv-bg)}.pair .av+.av{margin-left:-3px}
+.name{flex:1;min-width:0;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmeta{flex-shrink:0;font-size:.78rem;font-weight:600;color:rgba(var(--tv-ink-rgb),.62);text-align:right;line-height:1.25}
+.pill{flex-shrink:0;padding:5px 10px;border-radius:999px;background:rgba(var(--tv-primary-rgb),.18);color:var(--tv-primary);font-weight:800;line-height:1;white-space:nowrap}
+.pill small{font-size:.65em;font-weight:700;margin-left:2px;opacity:.85}
+
+.courts{display:grid;gap:10px}
+@media (min-width:600px){.courts{grid-template-columns:1fr 1fr}}
+.court{position:relative;overflow:hidden;border-radius:16px;background:rgba(var(--tv-ink-rgb),.08);padding:14px 14px 14px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.court::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tv-fill)}
+.court.done::before{background:rgba(var(--tv-ink-rgb),.25)}
+.court.next::before{background:rgba(var(--tv-primary-rgb),.45)}
+.court-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--tv-primary)}
+.chip{font-size:.68rem;padding:4px 9px;border-radius:999px;letter-spacing:.1em;background:rgba(var(--tv-ink-rgb),.12);color:var(--tv-ink);white-space:nowrap}
+.chip.live{background:rgba(255,59,48,.9);color:#fff}
+.team{display:flex;align-items:center;gap:10px;min-width:0}
+.team-names{flex:1;min-width:0;font-weight:700;font-size:.98rem;line-height:1.25}
+.team-names div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{flex-shrink:0;min-width:1.4em;text-align:right;font-size:2rem;font-weight:900;letter-spacing:.03em;color:rgba(var(--tv-ink-rgb),.5)}
+.score.unplayed{color:rgba(var(--tv-ink-rgb),.3)}
+.team.win .score{color:var(--tv-primary)}
+.team.lose .team-names{color:rgba(var(--tv-ink-rgb),.7)}
+.vs{display:flex;align-items:center;gap:8px;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:rgba(var(--tv-ink-rgb),.62)}
+.vs::before,.vs::after{content:'';flex:1;height:1.5px;background:rgba(var(--tv-ink-rgb),.14)}
+.bench{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:12px;background:rgba(var(--tv-ink-rgb),.08);font-weight:700;font-size:.9rem}
+.bench-label{color:var(--tv-primary);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:800}
+.bench-p{display:flex;align-items:center;gap:6px;white-space:nowrap}.bench-p .av{--av:24px}
+details.more{margin-top:12px;border-radius:14px;background:rgba(var(--tv-ink-rgb),.05);padding:4px 12px 12px}
+details.more summary{cursor:pointer;padding:10px 2px;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tv-primary)}
+.rlabel{margin:14px 0 8px;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--tv-ink-rgb),.62)}
+.empty{padding:16px;border-radius:12px;background:rgba(var(--tv-ink-rgb),.06);color:rgba(var(--tv-ink-rgb),.62);font-weight:600}
+body.tv .app{border:1px solid rgba(255,255,255,.12)}
+.updated{color:rgba(var(--tv-ink-rgb),.55);font-size:.8rem;text-align:center;margin-top:6px}
+
+/* ── Footer (the site's navy footer, short) ── */
+footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
+.foot-in{max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.875rem}
+.foot-in a{color:rgba(255,255,255,.85);text-decoration:none}
+.foot-in a:hover{color:#fff;text-decoration:underline}
+.copy{max-width:640px;margin:14px auto 0;color:rgba(255,255,255,.55);font-size:.8rem}
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="https://www.padelpals.app/"><img src="https://www.padelpals.app/images/Icon.png" alt=""><span>Padel Pals</span></a>
+    <a class="bar-cta" id="barCta" href="https://apps.apple.com/gb/app/padel-pals/id6742356382">Get the app</a>
+  </div>
+</header>
 <main id="app"><p class="note">Loading…</p></main>
+<footer>
+  <nav class="foot-in" aria-label="Padel Pals">
+    <a href="https://www.padelpals.app/">Home</a>
+    <a href="https://www.padelpals.app/americano.html">Americano</a>
+    <a href="https://www.padelpals.app/guide.html">App Guide</a>
+    <a href="https://www.padelpals.app/support.html">Help &amp; Contact</a>
+    <a href="https://www.padelpals.app/privacy.html">Privacy Policy</a>
+    <a href="https://www.padelpals.app/terms.html">Terms</a>
+  </nav>
+  <p class="copy">&copy; 2026 Padel Pals. Free to download on iOS and Android.</p>
+</footer>
 <script>
 (function () {
   var SUPABASE_URL = 'https://peaphqbxdmknxzsfdxuh.supabase.co';
   // Public anon key: safe to ship, same one the site and the Worker already use.
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlYXBocWJ4ZG1rbnh6c2ZkeHVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDEwMTA5NzcsImV4cCI6MjA1NjU4Njk3N30.RYBFcTJC13TOajpWSCybcq-IExXNaEvfSPRkwG16Bt8';
+  var SITE = 'https://www.padelpals.app/';
   var APP_STORE = 'https://apps.apple.com/gb/app/padel-pals/id6742356382';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.playpadelpals.padelpalsandroid';
 
@@ -64,19 +193,26 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
   var token = (m && m[1]) || params.get('token') || '';
   var root = document.getElementById('app');
 
+  // Android visitors get Google Play first.
+  var isAndroid = /Android/i.test(navigator.userAgent || '');
+  var STORE = isAndroid ? PLAY : APP_STORE;
+  document.getElementById('barCta').href = STORE;
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
+  function link(cls, href, text) { var a = el('a', cls, text); a.href = href; return a; }
+  function img(src, alt) { var i = el('img'); i.src = src; i.alt = alt || ''; i.decoding = 'async'; return i; }
   function when(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return '';
     var o = { timeZone: 'Europe/London' };
     var day = d.toLocaleDateString('en-GB', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, o));
     var time = d.toLocaleTimeString('en-GB', Object.assign({ hour: 'numeric', minute: '2-digit', hour12: true }, o))
-      .replace(' ', '').replace(':00', '').toLowerCase();
+      .replace(' ', '').replace(':00', '').replace(':', '.').toLowerCase();
     return day + ', ' + time;
   }
   function formatName(s) {
@@ -84,78 +220,236 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
     var base = f === 'mexicano' ? 'Mexicano' : f === 'mixicano' ? 'Mixicano' : f === 'up_and_down' ? 'Up & down' : 'Americano';
     return s.sport === 'tennis' ? 'Tennis ' + base : base;
   }
+  function initials(name) {
+    var parts = String(name || '').replace(/\./g, '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+  }
 
+  // ── Club colours, as js/tv-display.js does it ─────────────────
+  var MIN = 4.5;
+  // Padel Pals blue on navy when a club has no colours. TV screens default to gold,
+  // but on this page gold is kept for the app itself.
+  var DEF_P = '#6BB6FF', DEF_S = '#1A2238';
+  function hexRgb(hex) {
+    var mm = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!mm) return null;
+    var h = mm[1];
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    return [0, 2, 4].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; });
+  }
+  function rgbHex(rgb) { return '#' + rgb.map(function (c) { return Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16).padStart(2, '0'); }).join(''); }
+  function lum(rgb) { var ch = function (c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2]); }
+  function contrast(a, b) { var l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); }
+  function safePair(pHex, sHex) {
+    var fp = hexRgb(DEF_P), fs = hexRgb(DEF_S);
+    var p = hexRgb(pHex) || fp, s = hexRgb(sHex) || fs;
+    if (contrast(p, s) >= MIN) return [p, s];
+    var blend = function (t) { var out = []; for (var k = 0; k <= 12; k++) out.push(s.map(function (c, i) { return c + (t[i] - c) * (k / 12); })); return out; };
+    var pick = function (list) { for (var i = 0; i < list.length; i++) if (contrast(p, list[i]) >= MIN) return list[i]; return list[list.length - 1]; };
+    var b = pick(blend([0, 0, 0])), w = pick(blend([1, 1, 1]));
+    var br = contrast(p, b), wr = contrast(p, w);
+    if (Math.max(br, wr) >= MIN) return [p, br >= wr ? b : w];
+    if (contrast(p, fs) >= MIN) return [p, fs];
+    return [fp, fs];
+  }
+  function clubTheme(club) {
+    club = club || {};
+    var pair = safePair(club.primary_color, club.secondary_color);
+    // White text sits on the background too, so keep it dark (as the TV screens do).
+    var dark = lum(pair[1]) > 0.18 ? hexRgb(DEF_S) : pair[1];
+    var safe = contrast(pair[0], dark) >= MIN ? [pair[0], dark] : [hexRgb(DEF_P), hexRgb(DEF_S)];
+    // Light version: a faint tint of the club colour, and the colour darkened to read on it.
+    var bg = safe[0].map(function (c) { return 1 - (1 - c) * 0.06; });
+    var text = safe[0];
+    for (var step = 1; contrast(text, bg) < MIN && step <= 20; step++) text = safe[0].map(function (c) { return c * (1 - step * 0.045); });
+    return {
+      dark: { primary: rgbHex(safe[0]), bg: rgbHex(safe[1]) },
+      light: { primary: rgbHex(text), bg: rgbHex(bg) },
+      fill: rgbHex(safe[0])
+    };
+  }
+  function prefersLight() {
+    var forced = document.documentElement.getAttribute('data-theme');
+    if (forced === 'light') return true;
+    if (forced === 'dark') return false;
+    return !(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  var theme = null;
+  function applyTv(on) {
+    var body = document.body, rs = document.documentElement.style;
+    body.classList.toggle('tv', on);
+    if (!on || !theme) { body.classList.remove('tv-light-vars'); return; }
+    var light = prefersLight();
+    var t = light ? theme.light : theme.dark;
+    var rgb = hexRgb(t.primary).map(function (c) { return Math.round(c * 255); }).join(',');
+    body.classList.toggle('tv-light-vars', light);
+    rs.setProperty('--tv-primary', t.primary);
+    rs.setProperty('--tv-primary-rgb', rgb);
+    rs.setProperty('--tv-bg', t.bg);
+    rs.setProperty('--tv-fill', theme.fill);
+  }
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onScheme = function () { if (document.body.classList.contains('tv')) applyTv(true); };
+    if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
+  }
+
+  // ── Shared pieces ─────────────────────────────────────────────
   function appBlock(headline, body) {
-    var c = el('section', 'card app');
+    var c = el('section', 'app');
     c.appendChild(el('h2', null, headline));
     c.appendChild(el('p', null, body));
-    var cta = el('a', 'cta', 'Get Padel Pals');
-    cta.href = APP_STORE;
-    c.appendChild(cta);
+    c.appendChild(link('go', STORE, 'Get Padel Pals'));
     var st = el('div', 'stores');
-    var a = el('a', null, 'App Store'); a.href = APP_STORE;
-    var g = el('a', null, 'Google Play'); g.href = PLAY;
+    var a = link(null, APP_STORE); a.setAttribute('aria-label', 'Download Padel Pals on the App Store');
+    a.appendChild(img(SITE + 'images/app-store-badge.svg', 'Download on the App Store'));
+    var g = link('play', PLAY); g.setAttribute('aria-label', 'Get Padel Pals on Google Play');
+    g.appendChild(img('https://play.google.com/intl/en_gb/badges/static/images/badges/en_badge_web_generic.png', 'Get it on Google Play'));
     st.appendChild(a); st.appendChild(g);
     c.appendChild(st);
-    var o = el('div', 'openapp', 'Already have it? ');
-    var oa = el('a', null, 'Open in the app');
-    oa.href = 'padelpals://americano/' + encodeURIComponent(token);
-    o.appendChild(oa);
+    var o = el('div', 'open', 'Already have it? ');
+    o.appendChild(link(null, 'padelpals://americano/' + encodeURIComponent(token), 'Open in the app'));
     c.appendChild(o);
     return c;
   }
-
-  function header(v) {
-    var s = v.session, frag = document.createDocumentFragment();
-    var brand = el('div', 'brand', 'Padel Pals');
-    frag.appendChild(brand);
-    if (v.club && v.club.name) {
-      var club = el('div', 'club');
-      if (v.club.logo_url && /^https:\/\//.test(v.club.logo_url)) {
-        var img = el('img'); img.src = v.club.logo_url; img.alt = ''; club.appendChild(img);
-      }
-      club.appendChild(el('span', null, v.club.name));
-      frag.appendChild(club);
-    }
-    frag.appendChild(el('h1', null, s.name || 'Americano'));
-    frag.appendChild(el('div', 'when', when(s.play_at)));
+  function clubEyebrow(v) {
+    var e = el('p', 'eyebrow');
+    if (v.club && v.club.logo_url && /^https:\/\//.test(v.club.logo_url)) e.appendChild(img(v.club.logo_url, ''));
+    e.appendChild(el('span', null, (v.club && v.club.name) || 'Padel Pals'));
+    return e;
+  }
+  function metaLine(s) {
     var meta = [formatName(s)];
     if (s.number_of_courts) meta.push(s.number_of_courts + (s.number_of_courts === 1 ? ' court' : ' courts'));
-    frag.appendChild(el('div', 'note', meta.join(' · ')));
+    return meta.join(' · ');
+  }
+
+  // ── Pre-start: marketing look ─────────────────────────────────
+  function header(v, statusText) {
+    var s = v.session, frag = document.createDocumentFragment();
+    frag.appendChild(clubEyebrow(v));
+    frag.appendChild(el('h1', 'title', s.name || 'Americano'));
+    frag.appendChild(el('div', 'when', when(s.play_at)));
+    frag.appendChild(el('div', 'meta', metaLine(s)));
+    if (statusText) frag.appendChild(el('span', 'status', statusText));
     return frag;
   }
 
-  function names(live, idxs) {
-    return (idxs || []).map(function (i) { return live.players[i] || 'Player'; }).join(' & ');
-  }
-  function fixtureRow(live, f) {
-    var row = el('div', 'fx');
-    var who = el('div', 'who');
-    who.appendChild(el('div', null, names(live, f.team1)));
-    who.appendChild(el('div', null, names(live, f.team2)));
-    row.appendChild(who);
-    var right = el('div', 'sc');
-    if (f.team1_score != null) {
-      right.textContent = f.team1_score + ' – ' + (live.points_to_win - f.team1_score);
+  function renderPre(v) {
+    var stage = v.stage;
+    if (stage === 'cancelled') {
+      root.appendChild(header(v, 'Cancelled'));
+      var cc = el('section', 'card');
+      cc.appendChild(el('p', null, 'This Americano was cancelled.'));
+      root.appendChild(cc);
+      root.appendChild(appBlock('Find your next game', 'Americanos, matches and leagues at your club, in one app. Free to download.'));
+      return;
+    }
+    if (stage === 'host_roster') {
+      root.appendChild(header(v, 'Players confirmed'));
+      root.appendChild(appBlock('Play it in the app', 'Your next match, live scores and a group chat with the other players. Free to download.'));
+      var card = el('section', 'card');
+      card.appendChild(el('h2', null, "Who's playing (" + v.players.length + ')'));
+      var ul = el('ul', 'pills');
+      v.players.forEach(function (p) {
+        var li = el('li', null, p.name);
+        if (p.guest) li.appendChild(el('small', null, ' (guest)'));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      card.appendChild(el('p', 'note', "The host has chosen the players. The app draws the rounds and keeps score on the night."));
+      root.appendChild(card);
+      return;
+    }
+    if (stage === 'draft') {
+      root.appendChild(header(v, 'Being set up'));
+      var cd = el('section', 'card');
+      cd.appendChild(el('p', null, 'The host is still setting this Americano up. Check back soon.'));
+      root.appendChild(cd);
+      root.appendChild(appBlock('Get ready', 'Download Padel Pals so you can join as soon as it opens. Free to download.'));
+      return;
+    }
+    // first_come or selection
+    root.appendChild(header(v, stage === 'selection' ? 'Sign-ups open' : 'Places available'));
+    var c2 = el('section', 'card');
+    if (stage === 'selection') {
+      c2.appendChild(el('h2', null, 'Asked to play'));
+      c2.appendChild(el('div', 'big', String(v.available_count || 0)));
+      c2.appendChild(el('p', 'note', 'The organiser picks the line-up after sign-ups close.'));
     } else {
-      right.className = 'ct';
-      right.textContent = f.court != null ? 'Court ' + f.court : 'To play';
+      var target = v.session.target_players;
+      c2.appendChild(el('h2', null, 'Places'));
+      c2.appendChild(el('div', 'big', target ? v.taken + ' of ' + target + ' taken' : v.taken + ' signed up'));
+      if (target) {
+        var tr = el('div', 'track'); var ti = el('i');
+        ti.style.width = Math.min(100, Math.round(100 * v.taken / target)) + '%';
+        tr.appendChild(ti); c2.appendChild(tr);
+      }
     }
-    row.appendChild(right);
-    return row;
+    if (v.session.signup_deadline) c2.appendChild(el('p', 'note', 'Sign-ups close ' + when(v.session.signup_deadline) + '.'));
+    root.appendChild(c2);
+    root.appendChild(appBlock('Want a place?', 'Join in the app. It takes a few seconds. Free to download.'));
   }
-  function roundCard(live, r, label) {
-    var c = el('section', 'card');
-    c.appendChild(el('p', 'k', label));
-    r.fixtures.forEach(function (f) { c.appendChild(fixtureRow(live, f)); });
-    if (r.sitting_out && r.sitting_out.length) {
-      c.appendChild(el('div', 'sit', 'Sitting out: ' + names(live, r.sitting_out).replace(/ & /g, ', ')));
-    }
+
+  // ── Live and finished: TV look ────────────────────────────────
+  function pname(live, i) { return live.players[i] || 'Player'; }
+  function avatar(name, ring) { return el('span', 'av' + (ring ? ' ring-' + ring : ''), initials(name)); }
+  function pair(live, idxs) {
+    var p = el('span', 'pair');
+    (idxs || []).forEach(function (i) { p.appendChild(avatar(pname(live, i))); });
+    return p;
+  }
+  function teamRow(live, idxs, score, state, noScore) {
+    var t = el('div', 'team' + (state ? ' ' + state : ''));
+    t.appendChild(pair(live, idxs));
+    var names = el('div', 'team-names');
+    (idxs || []).forEach(function (i) { names.appendChild(el('div', null, pname(live, i))); });
+    t.appendChild(names);
+    if (!noScore) t.appendChild(el('div', 'score' + (score == null ? ' unplayed' : ''), score == null ? '–' : String(score)));
+    return t;
+  }
+  function courtCard(live, f, kind) {
+    var played = f.team1_score != null;
+    var s1 = played ? f.team1_score : null, s2 = played ? live.points_to_win - f.team1_score : null;
+    var st = function (a, b) { return (!played || a === b) ? '' : (a > b ? 'win' : 'lose'); };
+    var c = el('div', 'court' + (played ? ' done' : '') + (kind === 'next' ? ' next' : ''));
+    var head = el('div', 'court-head');
+    head.appendChild(el('span', null, f.court != null ? 'Court ' + f.court : 'Court'));
+    if (kind === 'now') head.appendChild(el('span', 'chip' + (played ? '' : ' live'), played ? 'Final' : 'In play'));
+    else if (kind === 'next') head.appendChild(el('span', 'chip', 'Next'));
+    c.appendChild(head);
+    var noScore = kind === 'next';
+    c.appendChild(teamRow(live, f.team1, s1, st(s1, s2), noScore));
+    c.appendChild(el('div', 'vs', 'VS'));
+    c.appendChild(teamRow(live, f.team2, s2, st(s2, s1), noScore));
     return c;
+  }
+  function courtsGrid(live, fixtures, kind) {
+    var g = el('div', 'courts');
+    fixtures.forEach(function (f) { g.appendChild(courtCard(live, f, kind)); });
+    return g;
+  }
+  function bench(live, idxs) {
+    var b = el('div', 'bench');
+    b.appendChild(el('span', 'bench-label', 'Sitting out'));
+    idxs.forEach(function (i) {
+      var p = el('span', 'bench-p');
+      var a = avatar(pname(live, i)); p.appendChild(a);
+      p.appendChild(document.createTextNode(pname(live, i)));
+      b.appendChild(p);
+    });
+    return b;
+  }
+  function section(title, aside) {
+    var h = el('h2', 'sec');
+    h.appendChild(document.createTextNode(title));
+    if (aside) h.appendChild(el('span', null, aside));
+    return h;
   }
   function tableRows(live) {
     var n = live.players.length, stat = [], i;
-    for (i = 0; i < n; i++) stat.push({ i: i, name: live.players[i], pts: 0, w: 0, gp: 0 });
+    for (i = 0; i < n; i++) stat.push({ i: i, name: live.players[i], pts: 0, w: 0, gp: 0, sits: 0 });
     var sit = live.draws_live ? Math.max(0, Math.round(live.points_to_win / 2)) : 0;
     live.rounds.forEach(function (r) {
       r.fixtures.forEach(function (f) {
@@ -164,162 +458,139 @@ details summary{cursor:pointer;font-weight:700;padding:4px 0}
         (f.team1 || []).forEach(function (p) { if (stat[p]) { stat[p].pts += s1; stat[p].gp++; if (s1 > s2) stat[p].w++; } });
         (f.team2 || []).forEach(function (p) { if (stat[p]) { stat[p].pts += s2; stat[p].gp++; if (s2 > s1) stat[p].w++; } });
       });
-      if (sit) (r.sitting_out || []).forEach(function (p) { if (stat[p]) stat[p].pts += sit; });
+      // Sit-out credit, as in the app (AmericanoLiveStandingsView): half the points,
+      // and the sit-out round counts in the average. Uneven = games played differ.
+      if (sit) (r.sitting_out || []).forEach(function (p) { if (stat[p]) { stat[p].pts += sit; stat[p].sits++; } });
     });
+    stat.forEach(function (x) { var rounds = x.gp + x.sits; x.avg = rounds ? x.pts / rounds : 0; });
     var uneven = stat.some(function (x) { return x.gp !== stat[0].gp; });
-    stat.forEach(function (x) { x.avg = x.gp ? x.pts / x.gp : 0; });
     stat.sort(function (a, b) { return uneven ? (b.avg - a.avg || b.pts - a.pts) : (b.pts - a.pts || b.w - a.w); });
     return { rows: stat, uneven: uneven };
   }
-  var liveToken = 0;
+
   function renderLive(v, stage) {
-    var live = v.live;
+    var live = v.live, s = v.session;
     var done = stage === 'completed';
-    var b = el('p'); b.appendChild(el('span', 'badge' + (done ? '' : ' live'), done ? 'Finished' : 'Live now'));
-    root.appendChild(b);
+
+    // Status strip
+    var strip = el('div', 'strip');
+    var logo = el('div', 'tv-logo');
+    if (v.club && v.club.logo_url && /^https:\/\//.test(v.club.logo_url)) logo.appendChild(img(v.club.logo_url, ''));
+    else logo.textContent = initials((v.club && v.club.name) || s.name || 'PP');
+    strip.appendChild(logo);
+    var head = el('div');
+    head.appendChild(el('div', 'tv-club', (v.club && v.club.name) || 'Padel Pals'));
+    head.appendChild(el('h1', 'tv-title', s.name || 'Americano'));
+    strip.appendChild(head);
+    root.appendChild(strip);
+
     if (!live || !live.rounds || !live.players) {
+      var stt = el('div', 'tv-status');
+      stt.appendChild(el('span', 'tv-stage' + (done ? '' : ' live'), done ? 'Final' : 'Live'));
+      root.appendChild(stt);
       root.appendChild(appBlock(done ? 'See the results in the app' : 'Follow it in the app', 'Live table, scores and your next match. Free to download.'));
       return;
     }
-    var cur = Math.max(live.current_round || 1, 1);
-    var total = live.planned_rounds || (live.draws_live ? null : live.rounds.length);
-    if (!done) {
-      var prog = el('section', 'card');
-      var rr = el('div', 'rounds');
-      rr.appendChild(el('span', null, 'Round ' + cur + (total ? ' of ' + total : '')));
-      prog.appendChild(rr);
-      if (total) {
-        var bar = el('div', 'bar'); var bi = el('i');
-        bi.style.width = Math.min(100, Math.round(100 * (cur - 1) / total)) + '%';
-        bar.appendChild(bi); prog.appendChild(bar);
-      }
-      root.appendChild(prog);
-    }
-
-    var t = tableRows(live);
-    var tc = el('section', 'card');
-    tc.appendChild(el('p', 'k', done ? 'Final table' : 'Table'));
-    var tb = el('table', 'tbl');
-    var hr = el('tr');
-    ['#', 'Player', 'Pts', 'W'].concat(t.uneven ? ['Avg'] : []).forEach(function (h, k) {
-      var th = el('th', k > 1 ? 'n' : null, h); hr.appendChild(th);
-    });
-    var thead = el('thead'); thead.appendChild(hr); tb.appendChild(thead);
-    var tbody = el('tbody');
-    t.rows.forEach(function (x, k) {
-      var tr = el('tr', k === 0 ? 'lead' : null);
-      tr.appendChild(el('td', null, String(k + 1)));
-      tr.appendChild(el('td', null, x.name));
-      tr.appendChild(el('td', 'n', String(x.pts)));
-      tr.appendChild(el('td', 'n', String(x.w)));
-      if (t.uneven) tr.appendChild(el('td', 'n', x.avg.toFixed(1)));
-      tbody.appendChild(tr);
-    });
-    tb.appendChild(tbody); tc.appendChild(tb);
-    root.appendChild(tc);
 
     var rounds = live.rounds.slice().sort(function (a, b) { return a.round_number - b.round_number; });
+    var cur = Math.max(live.current_round || 1, 1);
+    var total = live.planned_rounds || (live.draws_live ? null : rounds.length);
+    var now = rounds.filter(function (r) { return r.round_number === cur; })[0];
+    var nowFx = (now && now.fixtures) || [];
+    var scored = nowFx.filter(function (f) { return f.team1_score != null; }).length;
+
+    var status = el('div', 'tv-status');
+    status.appendChild(el('span', 'tv-stage' + (done ? '' : ' live'), done ? 'Final' : 'Live'));
+    var detail = done
+      ? formatName(s) + ' · ' + rounds.length + ' rounds · ' + live.players.length + ' players'
+      : 'Round ' + cur + (total ? ' of ' + total : '') + (nowFx.length ? ' · ' + scored + ' of ' + nowFx.length + ' courts in' : '') + ' · ' + formatName(s);
+    status.appendChild(el('span', 'tv-detail', detail));
+    root.appendChild(status);
+    if (!done && total) {
+      var part = nowFx.length ? scored / nowFx.length : 0;
+      var pr = el('div', 'tv-progress'); var ps = el('span');
+      ps.style.width = Math.min(100, Math.round(100 * (cur - 1 + part) / total)) + '%';
+      pr.appendChild(ps); root.appendChild(pr);
+    }
+
+    // On court first while live: that is what people at the club want to know.
+    if (!done && nowFx.length) {
+      root.appendChild(section('On court', 'Round ' + cur));
+      root.appendChild(courtsGrid(live, nowFx, 'now'));
+      if (now.sitting_out && now.sitting_out.length) root.appendChild(bench(live, now.sitting_out));
+    }
+
+    // Table
+    var t = tableRows(live);
+    root.appendChild(section(done ? 'Final table' : 'Table', t.uneven ? 'By average per game' : null));
+    var anyScore = t.rows.some(function (x) { return x.gp > 0; });
+    if (!anyScore) {
+      root.appendChild(el('div', 'empty', 'No scores yet. The table fills in as courts finish.'));
+    } else {
+      var rows = el('div', 'rows');
+      t.rows.forEach(function (x, k) {
+        var rank = k + 1;
+        var r = el('div', 'row' + (rank <= 3 ? ' top-' + rank : ''));
+        r.appendChild(el('div', 'rank', String(rank)));
+        r.appendChild(avatar(x.name, rank <= 3 ? rank : 0));
+        r.appendChild(el('div', 'name', x.name));
+        var meta = el('div', 'rmeta', x.w + 'W · ' + x.gp + 'P');
+        if (t.uneven) { meta.appendChild(el('br')); meta.appendChild(document.createTextNode(x.avg.toFixed(1) + ' avg')); }
+        r.appendChild(meta);
+        var pill = el('div', 'pill', String(x.pts)); pill.appendChild(el('small', null, 'pts'));
+        r.appendChild(pill);
+        rows.appendChild(r);
+      });
+      root.appendChild(rows);
+    }
+
     if (!done) {
-      var now = rounds.filter(function (r) { return r.round_number === cur; })[0];
-      if (now) root.appendChild(roundCard(live, now, 'Now playing · round ' + cur));
       var upcoming = rounds.filter(function (r) { return r.round_number > cur; });
       if (upcoming.length) {
-        root.appendChild(roundCard(live, upcoming[0], 'Up next · round ' + upcoming[0].round_number));
+        root.appendChild(section('Up next', 'Round ' + upcoming[0].round_number));
+        root.appendChild(courtsGrid(live, upcoming[0].fixtures, 'next'));
+        if (upcoming[0].sitting_out && upcoming[0].sitting_out.length) root.appendChild(bench(live, upcoming[0].sitting_out));
         if (upcoming.length > 1) {
-          var d = el('details', 'card');
+          var d = el('details', 'more');
           d.appendChild(el('summary', null, 'Later rounds (' + (upcoming.length - 1) + ')'));
           upcoming.slice(1).forEach(function (r) {
-            d.appendChild(el('div', 'rh', 'Round ' + r.round_number));
-            r.fixtures.forEach(function (f) { d.appendChild(fixtureRow(live, f)); });
+            d.appendChild(el('div', 'rlabel', 'Round ' + r.round_number));
+            d.appendChild(courtsGrid(live, r.fixtures, 'next'));
           });
           root.appendChild(d);
         }
       }
     }
+
     var played = rounds.filter(function (r) { return done || r.round_number < cur; }).reverse();
     if (played.length) {
-      var pc = el('details', 'card');
+      var pc = el('details', 'more');
       pc.open = done;
-      pc.appendChild(el('summary', null, 'Played (' + played.length + (played.length === 1 ? ' round)' : ' rounds)')));
+      pc.appendChild(el('summary', null, 'Results · ' + played.length + (played.length === 1 ? ' round' : ' rounds')));
       played.forEach(function (r) {
-        pc.appendChild(el('div', 'rh', 'Round ' + r.round_number));
-        r.fixtures.forEach(function (f) { pc.appendChild(fixtureRow(live, f)); });
-        if (r.sitting_out && r.sitting_out.length) pc.appendChild(el('div', 'sit', 'Sitting out: ' + names(live, r.sitting_out).replace(/ & /g, ', ')));
+        pc.appendChild(el('div', 'rlabel', 'Round ' + r.round_number));
+        pc.appendChild(courtsGrid(live, r.fixtures, 'done'));
+        if (r.sitting_out && r.sitting_out.length) pc.appendChild(bench(live, r.sitting_out));
       });
       root.appendChild(pc);
     }
+
     root.appendChild(appBlock(done ? 'Play the next one in the app' : 'Play along in the app', 'Your own next match, your score and a chat with the other players. Free to download.'));
-    if (!done) root.appendChild(el('p', 'note', 'Updates every few seconds.'));
+    if (!done) root.appendChild(el('p', 'updated', 'Updates every few seconds'));
   }
 
   function render(v) {
     root.textContent = '';
-    root.appendChild(header(v));
-    var stage = v.stage;
-
-    if (stage === 'cancelled') {
-      var b = el('p', null); b.appendChild(el('span', 'badge', 'Cancelled'));
-      root.appendChild(b);
-      root.appendChild(el('p', 'note', 'This Americano was cancelled.'));
-      return;
-    }
-
-    if (stage === 'host_roster') {
-      var bh = el('p'); bh.appendChild(el('span', 'badge', 'Players confirmed'));
-      root.appendChild(bh);
-      var card = el('section', 'card');
-      card.appendChild(el('p', 'k', "Who's playing (" + v.players.length + ')'));
-      var ul = el('ul', 'chips');
-      v.players.forEach(function (p) {
-        var li = el('li', null, p.name);
-        if (p.guest) li.appendChild(el('small', null, ' (guest)'));
-        ul.appendChild(li);
-      });
-      card.appendChild(ul);
-      card.appendChild(el('p', 'note', "The host has chosen the players. You'll play in the app, which draws the rounds and keeps score."));
-      root.appendChild(card);
-      root.appendChild(appBlock('Play it in the app', "Your next match, live scores and a group chat with the other players. Free to download."));
-      return;
-    }
-
-    if (stage === 'live' || stage === 'completed') {
-      renderLive(v, stage);
-      return;
-    }
-
-    if (stage === 'draft') {
-      root.appendChild(el('p', 'note', "The host is still setting this Americano up. Check back soon."));
-      root.appendChild(appBlock('Get ready', 'Download Padel Pals so you can join as soon as it opens. Free to download.'));
-      return;
-    }
-
-    // first_come or selection
-    var bs = el('p'); bs.appendChild(el('span', 'badge', stage === 'selection' ? 'Sign-ups open' : 'Places available'));
-    root.appendChild(bs);
-    var c2 = el('section', 'card');
-    if (stage === 'selection') {
-      c2.appendChild(el('p', 'k', 'Asked to play'));
-      c2.appendChild(el('div', 'big', String(v.available_count || 0)));
-      c2.appendChild(el('p', 'note', 'The organiser picks the line-up after sign-ups close.'));
-    } else {
-      var target = v.session.target_players;
-      c2.appendChild(el('p', 'k', 'Places'));
-      c2.appendChild(el('div', 'big', target ? v.taken + ' of ' + target + ' taken' : v.taken + ' signed up'));
-      if (target) {
-        var bar = el('div', 'bar'); var i = el('i');
-        i.style.width = Math.min(100, Math.round(100 * v.taken / target)) + '%';
-        bar.appendChild(i); c2.appendChild(bar);
-      }
-    }
-    if (v.session.signup_deadline) c2.appendChild(el('p', 'note', 'Sign-ups close ' + when(v.session.signup_deadline) + '.'));
-    root.appendChild(c2);
-    root.appendChild(appBlock('Want a place?', 'Join in the app. It takes a few seconds. Free to download.'));
+    var tvStage = v.stage === 'live' || v.stage === 'completed';
+    theme = clubTheme(v.club);
+    applyTv(tvStage);
+    if (tvStage) renderLive(v, v.stage); else renderPre(v);
   }
 
   function fail() {
+    applyTv(false);
     root.textContent = '';
-    root.appendChild(el('div', 'brand', 'Padel Pals'));
-    root.appendChild(el('h1', null, "We couldn't find this Americano"));
+    root.appendChild(el('h1', 'title', "We couldn't find this Americano"));
     root.appendChild(el('p', 'note', 'The link may be wrong or the event may have been removed.'));
     root.appendChild(appBlock('Padel Pals', 'Organise and play Americanos, matches and more. Free to download.'));
   }
