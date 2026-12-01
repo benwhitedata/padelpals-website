@@ -601,6 +601,7 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
 
   if (!token) { fail(); return; }
   var timer = null;
+  var failures = 0;
   function load(first) {
     fetch(SUPABASE_URL + '/rest/v1/rpc/get_americano_public_view', {
       method: 'POST',
@@ -608,6 +609,7 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
       body: JSON.stringify({ token: token })
     }).then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
       .then(function (v) {
+        failures = 0;
         var opened = Array.prototype.map.call(root.querySelectorAll('details'), function (d) { return d.open; });
         var y = window.scrollY;
         render(v);
@@ -618,7 +620,12 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
         if (v.stage === 'live' && !timer) timer = setInterval(function () { load(false); }, 5000);
         if (v.stage !== 'live' && timer) { clearInterval(timer); timer = null; }
       })
-      .catch(function () { if (first) fail(); });
+      .catch(function () {
+        if (first) { fail(); return; }
+        // Event deleted, or the network has gone: stop asking after three misses in a row.
+        failures += 1;
+        if (failures >= 3 && timer) { clearInterval(timer); timer = null; }
+      });
   }
   load(true);
 })();
