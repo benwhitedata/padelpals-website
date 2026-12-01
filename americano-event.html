@@ -6,11 +6,15 @@
 <title>Americano | Padel Pals</title>
 <meta name="robots" content="noindex">
 <!--WORKER_HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <!--
   Served by the Cloudflare Worker at padelpals.app/americano/{token}, under a CSP
   that allows only inline styles and scripts, the Supabase host and https images.
-  So everything is inline, every link and image is absolute, and fonts fall back
-  to the system stack if Google Fonts is blocked.
+  The Worker's CSP also allows Google Fonts (style-src fonts.googleapis.com,
+  font-src fonts.gstatic.com) for Montserrat. Everything else is inline, and every
+  link and image is absolute because the page is served at /americano/{token}.
 
   Pre-start stages use the marketing look (css/marketing.css tokens).
   Live and finished stages use the big-screen TV look (css/tv-display.css),
