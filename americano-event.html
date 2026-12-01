@@ -25,7 +25,7 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
 .chips li{background:var(--chip);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
 .chips small{font-weight:500;color:var(--sub)}
 .big{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
-.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--navy)}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#4A90E2}
 .app{border:2px solid var(--yellow)}
 .app h2{margin:0 0 6px;font-size:20px}
 .app p{margin:0 0 4px;color:var(--sub)}
@@ -35,6 +35,18 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
 .openapp{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--sub)}
 .openapp a{color:var(--text);font-weight:700}
 .note{color:var(--sub);font-size:13px;margin-top:8px}
+.badge.live{background:var(--green);color:#06230f}
+.rounds{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+table.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);text-align:left;padding:4px 6px}
+.tbl td{padding:9px 6px;border-top:1px solid var(--line)}
+.tbl .n{text-align:right}.tbl tr.lead td{font-weight:800}
+.fx{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fx:first-of-type{border-top:0}.fx .who{flex:1}.fx .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx .ct{color:var(--sub);font-size:12px}
+.rh{font-size:12px;font-weight:700;color:var(--sub);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em}
+.sit{color:var(--sub);font-size:13px;margin-top:6px}
+details summary{cursor:pointer;font-weight:700;padding:4px 0}
 </style>
 </head>
 <body>
@@ -69,7 +81,7 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
   }
   function formatName(s) {
     var f = s.play_format;
-    var base = f === 'mexicano' ? 'Mexicano' : f === 'mixicano' ? 'Mixicano' : f === 'river' ? 'Up & down' : 'Americano';
+    var base = f === 'mexicano' ? 'Mexicano' : f === 'mixicano' ? 'Mixicano' : f === 'up_and_down' ? 'Up & down' : 'Americano';
     return s.sport === 'tennis' ? 'Tennis ' + base : base;
   }
 
@@ -113,6 +125,133 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
     return frag;
   }
 
+  function names(live, idxs) {
+    return (idxs || []).map(function (i) { return live.players[i] || 'Player'; }).join(' & ');
+  }
+  function fixtureRow(live, f) {
+    var row = el('div', 'fx');
+    var who = el('div', 'who');
+    who.appendChild(el('div', null, names(live, f.team1)));
+    who.appendChild(el('div', null, names(live, f.team2)));
+    row.appendChild(who);
+    var right = el('div', 'sc');
+    if (f.team1_score != null) {
+      right.textContent = f.team1_score + ' – ' + (live.points_to_win - f.team1_score);
+    } else {
+      right.className = 'ct';
+      right.textContent = f.court != null ? 'Court ' + f.court : 'To play';
+    }
+    row.appendChild(right);
+    return row;
+  }
+  function roundCard(live, r, label) {
+    var c = el('section', 'card');
+    c.appendChild(el('p', 'k', label));
+    r.fixtures.forEach(function (f) { c.appendChild(fixtureRow(live, f)); });
+    if (r.sitting_out && r.sitting_out.length) {
+      c.appendChild(el('div', 'sit', 'Sitting out: ' + names(live, r.sitting_out).replace(/ & /g, ', ')));
+    }
+    return c;
+  }
+  function tableRows(live) {
+    var n = live.players.length, stat = [], i;
+    for (i = 0; i < n; i++) stat.push({ i: i, name: live.players[i], pts: 0, w: 0, gp: 0 });
+    var sit = live.draws_live ? Math.max(0, Math.round(live.points_to_win / 2)) : 0;
+    live.rounds.forEach(function (r) {
+      r.fixtures.forEach(function (f) {
+        if (f.team1_score == null) return;
+        var s1 = f.team1_score, s2 = live.points_to_win - s1;
+        (f.team1 || []).forEach(function (p) { if (stat[p]) { stat[p].pts += s1; stat[p].gp++; if (s1 > s2) stat[p].w++; } });
+        (f.team2 || []).forEach(function (p) { if (stat[p]) { stat[p].pts += s2; stat[p].gp++; if (s2 > s1) stat[p].w++; } });
+      });
+      if (sit) (r.sitting_out || []).forEach(function (p) { if (stat[p]) stat[p].pts += sit; });
+    });
+    var uneven = stat.some(function (x) { return x.gp !== stat[0].gp; });
+    stat.forEach(function (x) { x.avg = x.gp ? x.pts / x.gp : 0; });
+    stat.sort(function (a, b) { return uneven ? (b.avg - a.avg || b.pts - a.pts) : (b.pts - a.pts || b.w - a.w); });
+    return { rows: stat, uneven: uneven };
+  }
+  var liveToken = 0;
+  function renderLive(v, stage) {
+    var live = v.live;
+    var done = stage === 'completed';
+    var b = el('p'); b.appendChild(el('span', 'badge' + (done ? '' : ' live'), done ? 'Finished' : 'Live now'));
+    root.appendChild(b);
+    if (!live || !live.rounds || !live.players) {
+      root.appendChild(appBlock(done ? 'See the results in the app' : 'Follow it in the app', 'Live table, scores and your next match. Free to download.'));
+      return;
+    }
+    var cur = Math.max(live.current_round || 1, 1);
+    var total = live.planned_rounds || (live.draws_live ? null : live.rounds.length);
+    if (!done) {
+      var prog = el('section', 'card');
+      var rr = el('div', 'rounds');
+      rr.appendChild(el('span', null, 'Round ' + cur + (total ? ' of ' + total : '')));
+      prog.appendChild(rr);
+      if (total) {
+        var bar = el('div', 'bar'); var bi = el('i');
+        bi.style.width = Math.min(100, Math.round(100 * (cur - 1) / total)) + '%';
+        bar.appendChild(bi); prog.appendChild(bar);
+      }
+      root.appendChild(prog);
+    }
+
+    var t = tableRows(live);
+    var tc = el('section', 'card');
+    tc.appendChild(el('p', 'k', done ? 'Final table' : 'Table'));
+    var tb = el('table', 'tbl');
+    var hr = el('tr');
+    ['#', 'Player', 'Pts', 'W'].concat(t.uneven ? ['Avg'] : []).forEach(function (h, k) {
+      var th = el('th', k > 1 ? 'n' : null, h); hr.appendChild(th);
+    });
+    var thead = el('thead'); thead.appendChild(hr); tb.appendChild(thead);
+    var tbody = el('tbody');
+    t.rows.forEach(function (x, k) {
+      var tr = el('tr', k === 0 ? 'lead' : null);
+      tr.appendChild(el('td', null, String(k + 1)));
+      tr.appendChild(el('td', null, x.name));
+      tr.appendChild(el('td', 'n', String(x.pts)));
+      tr.appendChild(el('td', 'n', String(x.w)));
+      if (t.uneven) tr.appendChild(el('td', 'n', x.avg.toFixed(1)));
+      tbody.appendChild(tr);
+    });
+    tb.appendChild(tbody); tc.appendChild(tb);
+    root.appendChild(tc);
+
+    var rounds = live.rounds.slice().sort(function (a, b) { return a.round_number - b.round_number; });
+    if (!done) {
+      var now = rounds.filter(function (r) { return r.round_number === cur; })[0];
+      if (now) root.appendChild(roundCard(live, now, 'Now playing · round ' + cur));
+      var upcoming = rounds.filter(function (r) { return r.round_number > cur; });
+      if (upcoming.length) {
+        root.appendChild(roundCard(live, upcoming[0], 'Up next · round ' + upcoming[0].round_number));
+        if (upcoming.length > 1) {
+          var d = el('details', 'card');
+          d.appendChild(el('summary', null, 'Later rounds (' + (upcoming.length - 1) + ')'));
+          upcoming.slice(1).forEach(function (r) {
+            d.appendChild(el('div', 'rh', 'Round ' + r.round_number));
+            r.fixtures.forEach(function (f) { d.appendChild(fixtureRow(live, f)); });
+          });
+          root.appendChild(d);
+        }
+      }
+    }
+    var played = rounds.filter(function (r) { return done || r.round_number < cur; }).reverse();
+    if (played.length) {
+      var pc = el('details', 'card');
+      pc.open = done;
+      pc.appendChild(el('summary', null, 'Played (' + played.length + (played.length === 1 ? ' round)' : ' rounds)')));
+      played.forEach(function (r) {
+        pc.appendChild(el('div', 'rh', 'Round ' + r.round_number));
+        r.fixtures.forEach(function (f) { pc.appendChild(fixtureRow(live, f)); });
+        if (r.sitting_out && r.sitting_out.length) pc.appendChild(el('div', 'sit', 'Sitting out: ' + names(live, r.sitting_out).replace(/ & /g, ', ')));
+      });
+      root.appendChild(pc);
+    }
+    root.appendChild(appBlock(done ? 'Play the next one in the app' : 'Play along in the app', 'Your own next match, your score and a chat with the other players. Free to download.'));
+    if (!done) root.appendChild(el('p', 'note', 'Updates every few seconds.'));
+  }
+
   function render(v) {
     root.textContent = '';
     root.appendChild(header(v));
@@ -144,9 +283,7 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
     }
 
     if (stage === 'live' || stage === 'completed') {
-      var bl = el('p'); bl.appendChild(el('span', 'badge', stage === 'live' ? 'Live now' : 'Finished'));
-      root.appendChild(bl);
-      root.appendChild(appBlock(stage === 'live' ? 'Follow it in the app' : 'See the results in the app', 'Live table, scores and your next match. Free to download.'));
+      renderLive(v, stage);
       return;
     }
 
@@ -188,12 +325,27 @@ h1{font-size:clamp(24px,6vw,32px);margin:8px 0 4px;line-height:1.15}
   }
 
   if (!token) { fail(); return; }
-  fetch(SUPABASE_URL + '/rest/v1/rpc/get_americano_public_view', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
-    body: JSON.stringify({ token: token })
-  }).then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
-    .then(render).catch(fail);
+  var timer = null;
+  function load(first) {
+    fetch(SUPABASE_URL + '/rest/v1/rpc/get_americano_public_view', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+      body: JSON.stringify({ token: token })
+    }).then(function (r) { if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(function (v) {
+        var opened = Array.prototype.map.call(root.querySelectorAll('details'), function (d) { return d.open; });
+        var y = window.scrollY;
+        render(v);
+        if (!first) {
+          Array.prototype.forEach.call(root.querySelectorAll('details'), function (d, i) { if (opened[i] !== undefined) d.open = opened[i]; });
+          window.scrollTo(0, y);
+        }
+        if (v.stage === 'live' && !timer) timer = setInterval(function () { load(false); }, 5000);
+        if (v.stage !== 'live' && timer) { clearInterval(timer); timer = null; }
+      })
+      .catch(function () { if (first) fail(); });
+  }
+  load(true);
 })();
 </script>
 </body>
