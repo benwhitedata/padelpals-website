@@ -393,6 +393,25 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
     }
     if (v.session.signup_deadline) c2.appendChild(el('p', 'note', 'Sign-ups close ' + when(v.session.signup_deadline) + '.'));
     root.appendChild(c2);
+    // The host chose to show who has signed up (names shortened server-side).
+    if (v.show_signups && v.players && v.players.length) {
+      var lc = el('section', 'card');
+      lc.appendChild(el('h2', null, (stage === 'selection' ? 'Asked to play (' : "Who's in (") + v.players.length + ')'));
+      var ul = el('ul', 'pills');
+      v.players.forEach(function (p) {
+        var li = el('li', null, p.name);
+        if (p.guest) li.appendChild(el('small', null, ' (guest)'));
+        ul.appendChild(li);
+      });
+      lc.appendChild(ul);
+      if (v.reserves && v.reserves.length) {
+        lc.appendChild(el('p', 'note', 'Reserves, in call-up order'));
+        var ol = el('ul', 'pills');
+        v.reserves.forEach(function (n, i) { ol.appendChild(el('li', null, (i + 1) + '. ' + n)); });
+        lc.appendChild(ol);
+      }
+      root.appendChild(lc);
+    }
     root.appendChild(appBlock('Want a place?', 'Join in the app. It takes a few seconds. Free to download.'));
   }
 
