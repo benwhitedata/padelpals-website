@@ -524,8 +524,11 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
 
     var status = el('div', 'tv-status');
     status.appendChild(el('span', 'tv-stage' + (done ? '' : ' live'), done ? 'Final' : 'Live'));
+    var anyUnscored = rounds.some(function (r) {
+      return (r.fixtures || []).some(function (f) { return f.team1_score == null; });
+    });
     var detail = done
-      ? formatName(s) + ' · ' + rounds.length + ' rounds · ' + live.players.length + ' players'
+      ? (anyUnscored ? 'Final · not every match was played · ' : '') + formatName(s) + ' · ' + rounds.length + ' rounds · ' + live.players.length + ' players'
       : 'Round ' + cur + (total ? ' of ' + total : '') + (nowFx.length ? ' · ' + scored + ' of ' + nowFx.length + ' courts in' : '') + ' · ' + formatName(s);
     status.appendChild(el('span', 'tv-detail', detail));
     root.appendChild(status);
@@ -636,8 +639,15 @@ footer{background:#1a2238;color:#fff;padding:28px 16px 22px;margin-top:24px}
           Array.prototype.forEach.call(root.querySelectorAll('details'), function (d, i) { if (opened[i] !== undefined) d.open = opened[i]; });
           window.scrollTo(0, y);
         }
-        if (v.stage === 'live' && !timer) timer = setInterval(function () { load(false); }, 5000);
-        if (v.stage !== 'live' && timer) { clearInterval(timer); timer = null; }
+        if (v.stage === 'live' || v.stage === 'completed') {
+          if (!timer) {
+            var ms = v.stage === 'live' ? 5000 : 15000;
+            timer = setInterval(function () { load(false); }, ms);
+          }
+        } else if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
       })
       .catch(function () {
         if (first) { fail(); return; }
