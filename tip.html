@@ -175,7 +175,7 @@
     <section class="page-header">
         <div class="container">
             <h1>Support Padel Pals</h1>
-            <p>Voluntary tips help keep the app running. No account needed — pay by card or Apple Pay. Payments are processed securely by Stripe.</p>
+            <p>Thanks for playing with Padel Pals. If you'd like to, a voluntary tip helps keep the app running. Pay by card or Apple Pay, processed securely by Stripe.</p>
         </div>
     </section>
 
@@ -233,7 +233,7 @@
                 </div>
 
                 <p class="legal-note">
-                    Coaching lesson payments are still made inside the app when you book a session. This page is only for optional tips to the developer.
+                    Coaching lesson payments are still made inside the app when you book a session. This page is only for optional tips to support Padel Pals.
                 </p>
             </div>
         </div>
@@ -404,7 +404,23 @@
         return false;
     }
 
+    // Signed-in tippers come from the dashboard; point "Back" there instead of home.
+    function pointBackLinkToDashboardIfSignedIn() {
+        function check() {
+            var client = window.getOrCreateSupabaseClient && window.getOrCreateSupabaseClient();
+            if (!client) return;
+            client.auth.getSession().then(function (r) {
+                if (!(r.data && r.data.session)) return;
+                var back = document.querySelector('#success-state a');
+                if (back) { back.href = 'dashboard.html'; back.textContent = 'Back to your dashboard'; }
+            }).catch(function () { /* ignore */ });
+        }
+        if (window.config && window.config.supabaseUrl) check();
+        else document.addEventListener('configLoaded', check);
+    }
+
     async function init() {
+        pointBackLinkToDashboardIfSignedIn();
         buildTierGrid();
         updateContinueLabel();
 
