@@ -182,6 +182,7 @@
                     var path = raw.split('?')[0];
                     var qs = raw.indexOf('?') >= 0 ? raw.slice(raw.indexOf('?')) : '';
                     if (path === 'courts.html') next = '/courts.html';
+                    if (path === 'wrapped.html') next = '/wrapped.html' + qs;
                     if (path === 'coach-planner-library.html') next = '/coach-planner-library.html';
                     if (path === 'coach-planner-lesson.html') next = '/coach-planner-lesson.html' + qs;
                     if (path === 'coach-planner-game.html') next = '/coach-planner-game.html' + qs;

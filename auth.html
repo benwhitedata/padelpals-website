@@ -603,6 +603,7 @@
                 var path = raw.split('?')[0];
                 var qs = raw.indexOf('?') >= 0 ? raw.slice(raw.indexOf('?')) : '';
                 if (path === 'courts.html') return '/courts.html';
+                if (path === 'wrapped.html') return '/wrapped.html' + qs;
                 if (path === 'coach-planner-library.html') return '/coach-planner-library.html';
                 if (path === 'coach-planner-lesson.html') return '/coach-planner-lesson.html' + qs;
                 if (path === 'coach-planner-game.html') return '/coach-planner-game.html' + qs;

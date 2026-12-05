@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 2026 Wrapped | Padel Pals</title>
+<meta name="description" content="Your year on court with Padel Pals: matches, partners, streaks and badges.">
+<meta property="og:title" content="Your 2026 Padel Pals Wrapped">
+<meta property="og:description" content="Your year on court: matches, partners, streaks and badges.">
+<meta name="theme-color" content="#1A2238">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap">
+<style>
+:root{--navy:#1A2238;--navy5:#2A3990;--gold:#F6C915;--blue:#4A90E2;--sky:#6BB6FF;--white:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#0B0B0C;color:#fff;font:16px/1.4 Montserrat,Arial,Helvetica,sans-serif;display:grid;place-items:center;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.phone{position:relative;width:min(100vw,calc(100dvh * 9 / 16));height:min(100dvh,calc(100vw * 16 / 9));max-width:480px;max-height:860px;overflow:hidden;background:var(--navy);container-type:inline-size;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media(max-width:519px){.phone{width:100vw;height:100dvh;max-height:none}}
+@media(min-width:520px){.phone{border-radius:28px;box-shadow:0 4px 20px rgba(0,0,0,.4)}}
+.bars{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:5}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars b{display:block;height:100%;width:0;background:#fff}
+.lt .bars i{background:rgba(26,34,56,.25)}
+.lt .bars b{background:var(--navy)}
+.top{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 12px);left:16px;right:16px;display:flex;align-items:center;gap:8px;z-index:6;font-size:13px;font-weight:700;color:#fff}
+.lt .top{color:var(--navy)}
+.top .me{width:28px;height:28px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.2)}
+.top>span{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .x{margin-left:auto;display:flex;gap:6px;flex:none}
+.top button{font:inherit;font-size:13px;border:0;border-radius:999px;padding:0 12px;min-height:34px;background:rgba(255,255,255,.18);color:inherit;cursor:pointer}
+.lt .top button{background:rgba(26,34,56,.12)}
+.top button:focus-visible,.sheet button:focus-visible,.cta:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hit{position:absolute;top:80px;bottom:0;z-index:4;background:none;border:0;padding:0;cursor:pointer}
+.hit.p{left:0;width:33%}
+.hit.n{right:0;width:67%}
+.slide{position:absolute;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 70px) 26px 28px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.slide.lt{color:var(--navy)}
+.k{font-size:15px;font-weight:700;opacity:.85;margin:0}
+.big{font-size:clamp(60px,22cqw,104px);line-height:.9;font-weight:900;letter-spacing:-.04em;margin:4px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid{font-size:clamp(28px,10cqw,44px);line-height:1.04;font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.say{font-size:17px;font-weight:600;line-height:1.35;margin:0;max-width:27ch;text-wrap:pretty}
+.small{font-size:13px;font-weight:600;opacity:.85;margin:0}
+.stk{position:absolute;right:10px;bottom:14px;width:46%;max-width:190px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2));pointer-events:none}
+.push{margin-top:auto}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:170px;margin-top:10px}
+.days>div{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:4px;font-size:13px;font-weight:700}
+.days .tr{position:relative;width:100%;height:100%}
+.days span{position:absolute;left:0;right:0;bottom:0;border-radius:6px 6px 2px 2px;background:rgba(26,34,56,.25)}
+.days small{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:800;transform:translateY(-120%)}
+.days .hi span{background:var(--navy)}
+.duo{display:flex;align-items:center;margin:6px 0 4px}
+.av{width:92px;height:92px;flex:none;border-radius:50%;border:4px solid #fff;object-fit:cover;display:grid;place-items:center;font-weight:900;font-size:32px;background:var(--gold);color:var(--navy)}
+.duo .av+.av{margin-left:-18px}
+.rows{display:grid;gap:8px;margin-top:6px}
+.row{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.row .av{width:40px;height:40px;font-size:15px;border-width:2px}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row em{margin-left:auto;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.spark{position:relative;height:120px;margin:12px 0 4px}
+.spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid #fff;transform:translate(-50%,-50%)}
+.tag{position:absolute;transform:translate(-50%,-150%);background:#fff;color:var(--navy);font-weight:800;font-size:13px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.tile{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px}
+.lt .tile{background:rgba(26,34,56,.08)}
+.tile b{display:block;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;font-weight:600;opacity:.9}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.badges img{width:64px;height:64px;border-radius:50%}
+.card{position:absolute;inset:calc(max(12px,env(safe-area-inset-top)) + 64px) 22px 80px;border-radius:22px;background:var(--gold);color:var(--navy);padding:20px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card .who{display:flex;align-items:center;gap:12px}
+.card .who .av{width:64px;height:64px;font-size:24px;border:3px solid var(--navy);background:#fff}
+.card .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.card .grid b{display:block;font-size:clamp(22px,8cqw,30px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.card .grid span{font-size:13px;font-weight:700}
+.card .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;font-weight:800;font-size:13px}
+.card .foot img{width:84px}
+.acts{position:absolute;left:22px;right:22px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:6}
+.acts button,.cta{flex:1;font:inherit;font-weight:800;font-size:15px;min-height:46px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 18px}
+.a1,.cta{background:#fff;color:var(--navy)}
+.a2{background:rgba(255,255,255,.18);color:#fff}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(11,11,12,.95);color:#fff;padding:calc(max(12px,env(safe-area-inset-top)) + 16px) 22px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px}
+.sheet .pic{position:relative;flex:1 1 auto;min-height:0;display:grid;place-items:center;width:100%}
+.sheet .pic img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.5);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.sheet .row2{display:flex;gap:8px;width:100%}
+.sheet button{flex:1;font:inherit;font-weight:800;font-size:15px;min-height:46px;border-radius:999px;border:0;cursor:pointer}
+.sheet .go{background:#fff;color:var(--navy)}
+.sheet .no{background:#2C2C2E;color:#fff}
+.sheet .hint{font-size:13px;color:#AEAEB2;text-align:center;margin:0}
+.state{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px 28px;text-align:left}
+.state .stk{position:static;width:150px;align-self:flex-start;margin-bottom:4px}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cap{position:fixed;left:-10000px;top:0;width:360px;height:640px;overflow:hidden;container-type:inline-size;font-family:Montserrat,Arial,sans-serif}
+.cap .slide{padding-top:72px}
+.cap .card{inset:22px}
+.brand{position:absolute;top:22px;left:22px;right:22px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;z-index:2}
+.brand .av{width:30px;height:30px;font-size:12px;border-width:2px}
+.brand span{margin-left:auto;font-weight:700;opacity:.85}
+.slide>*{animation:rise .5s ease both}
+.slide>*:nth-child(2){animation-delay:.06s}
+.slide>*:nth-child(3){animation-delay:.12s}
+.slide>*:nth-child(4){animation-delay:.18s}
+.cap .slide>*{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slide>*{animation:none}.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<main class="phone" id="phone" aria-roledescription="story">
+  <div class="state" id="boot"><div class="spin" aria-hidden="true"></div><p class="say">Getting your year together…</p></div>
+</main>
+<div class="cap" id="cap" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config-loader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script>
+{
+const YEAR = 2026;
+const phone = document.getElementById('phone');
+const cap = document.getElementById('cap');
+const STK = n => 'images/wrapped/stickers/' + n + '.webp';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('en-GB');
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const dateLong = s => new Date(s).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'Europe/London'});
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+const avatar = (url, name, cls) => url
+  ? `<img class="av ${cls || ''}" src="${esc(url)}" alt="${esc(name)}" crossorigin="anonymous">`
+  : `<div class="av ${cls || ''}" role="img" aria-label="${esc(name)}">${esc(initials(name))}</div>`;
+const plural = (n, one, many) => n === 1 ? one : many;
+const inApp = () => !!((window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.wrappedClose) || (window.PadelPalsWrapped && window.PadelPalsWrapped.close));
+const closeApp = () => { try { if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.wrappedClose) window.webkit.messageHandlers.wrappedClose.postMessage({}); else if (window.PadelPalsWrapped) window.PadelPalsWrapped.close(); } catch (e) {} };
+const closeBtn = () => inApp() ? '<button type="button" data-act="close" aria-label="Close">Close</button>' : '';
+
+function hourLabel(h) { const x = h % 12 || 12; return x + (h < 12 ? 'am' : 'pm'); }
+
+function persona(W) {
+  const wd = W.by_weekday || [], hr = W.by_hour || [];
+  const order = wd.map((n, i) => [n, i]).sort((a, b) => b[0] - a[0]);
+  const day = DAYS[order[0][1]], second = order[1] && order[1][0] >= order[0][0] * 0.75 && order[1][0] > 0 ? DAYS[order[1][1]] : null;
+  const bands = [['Early Bird',5,9],['Morning Regular',10,11],['Lunchtime Legend',12,13],['Afternoon Ace',14,15],['Teatime Regular',16,18],['Evening Regular',19,20],['Night Owl',21,23]];
+  const scored = bands.map(b => [b[0], hr.slice(b[1], b[2] + 1).reduce((a, n) => a + n, 0)]).sort((a, b) => b[1] - a[1]);
+  const peakHour = hr.indexOf(Math.max(...hr));
+  return { title: `The ${day} ${scored[0][0]}`, day, second, hour: hourLabel(peakHour) };
+}
+
+function titles(W) {
+  const t = [], icons = (W.badges || []).map(b => b.icon || '');
+  if (icons.some(i => i.includes('americano_tournament_wins'))) t.push('Americano Champion');
+  if (icons.some(i => i.includes('box_season_wins'))) t.push('Box League winner');
+  if (icons.some(i => i.includes('bracket_tournament_wins'))) t.push('Tournament champion');
+  return t;
+}
+
+function buildSlides(W) {
+  const S = [], m = W.matches, P = W.player || {}, played = m.played;
+  const pe = persona(W), first = esc(P.first_name || 'there');
+  const hours = Math.round(W.minutes.total / 60), days = Math.round(W.minutes.total / 1440);
+  const short = played < 10;
+  const greet = played >= 50 ? `${YEAR} was a lot of padel.` : played >= 20 ? 'What a year on court.' : 'Every match counts.';
+
+  S.push({ bg:'#1A2238', h:() => `<p class="k">Your year on court</p><p class="mid">Hey ${first},<br>${greet}</p><p class="say">Let's look back at the matches, the partners and the moments.</p><img class="stk" src="${STK('08-game-on')}" alt="">` });
+
+  const top = Math.max(1, Math.round(m.players * 0.25));
+  let rankLine = '', rankSmall = '';
+  if (m.rank === 1) { rankLine = 'More than anyone else on Padel Pals this year.'; rankSmall = `Number 1 of ${fmt(m.players)} players.`; }
+  else if (m.rank <= top) { rankLine = `More than ${Math.floor(100 - (m.rank / m.players) * 100)}% of players this year.`; rankSmall = `Number ${m.rank} of ${fmt(m.players)} players.`; }
+  else { const monthsSoFar = new Date().getFullYear() === YEAR ? new Date().getMonth() + 1 : 12; rankLine = `That's about ${Math.max(1, Math.round(played / monthsSoFar))} a month.`; }
+  S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Matches played</p><p class="big" data-n="${played}">${fmt(played)}</p><p class="say">${rankLine}</p>${rankSmall ? `<p class="small">${rankSmall}</p>` : ''}<img class="stk" src="${STK('25-smash')}" alt="">` });
+
+  if (!short) S.push({ bg:'#2A3990', h:() => `<p class="k">Time on court</p><p class="big" data-n="${W.minutes.total}">${fmt(W.minutes.total)}</p><p class="say">minutes. That's ${W.minutes.recorded < played ? 'about ' : ''}${fmt(hours)} ${plural(hours,'hour','hours')}${days >= 1 ? `, or ${days} whole ${plural(days,'day','days')} of padel` : ' of padel'}.</p><img class="stk" src="${STK('16-off-the-glass')}" alt="">` });
+
+  if (!short) S.push({ bg:'#6BB6FF', lt:1, h:() => {
+    const wd = W.by_weekday, mx = Math.max(1, ...wd);
+    return `<p class="k">Your padel personality</p><p class="mid">${esc(pe.title)}</p><p class="say">${pe.day}s were your day, and ${pe.hour} was your hour.</p><div class="days" role="img" aria-label="Matches by day of the week">${wd.map((n, i) => { const h = Math.max(4, n / mx * 82); return `<div class="${n === mx ? 'hi' : ''}"><div class="tr"><span style="height:${h}%"></span><small style="bottom:${h}%">${n}</small></div>${DAYS[i][0]}</div>`; }).join('')}</div>${pe.second ? `<p class="small push">${pe.second}s came a close second.</p>` : ''}`;
+  }});
+
+  if (!short && W.sets.total > 0) {
+    const gUp = W.games.won - W.games.lost;
+    const second = gUp > 0 ? `<div class="tile"><b>+${fmt(gUp)}</b><span>more games won than lost</span></div>` : `<div class="tile"><b>${fmt(m.won)}</b><span>${plural(m.won,'match','matches')} won</span></div>`;
+    S.push({ bg:'#1A2238', h:() => `<p class="k">Sets and games</p><p class="big" data-n="${W.sets.won}">${fmt(W.sets.won)}</p><p class="say">sets won out of ${fmt(W.sets.total)}.</p><div class="tiles"><div class="tile"><b>${fmt(W.games.won)}</b><span>games won</span></div>${second}</div><img class="stk" src="${STK('09-good-shot')}" alt="">` });
+  }
+
+  if (!short && W.bagels_served > 0) S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Fresh out the oven</p><p class="big" data-n="${W.bagels_served}">${W.bagels_served}</p><p class="say">${plural(W.bagels_served,'bagel','bagels')} served. Six games to love${W.bagels_served > 1 ? `, ${W.bagels_served} times` : ''}.</p><img class="stk" src="${STK('28-bagel')}" alt="">` });
+
+  const ps = W.partners || [];
+  if (ps.length) {
+    const p = ps[0], rest = ps.slice(1, 4);
+    S.push({ bg:'#4A90E2', h:() => `<p class="k">Your best partner</p><div class="duo">${avatar(P.avatar_url, P.name)}${avatar(p.avatar_url, p.name)}</div><p class="mid">${esc(p.name)}</p><p class="say">${p.played} ${plural(p.played,'match','matches')} side by side${p.won ? `, ${p.won} of them won` : ''}.${p.faced >= 10 ? ` You also faced each other ${p.faced} times. Friends and rivals.` : ''}</p>${rest.length ? `<div class="rows">${rest.map(o => `<div class="row">${avatar(o.avatar_url, o.name)}<span class="nm">${esc(o.name)}</span><em>${o.played >= 8 ? `${o.won} ${plural(o.won,'win','wins')} from ${o.played}` : `${o.played} together`}</em></div>`).join('')}</div>` : ''}` });
+  }
+
+  if (!short && W.people > 0) S.push({ bg:'#2A3990', h:() => `<p class="k">${W.people < 10 ? 'Your tight-knit crew' : 'Your crowd'}</p><p class="big" data-n="${W.people}">${W.people}</p><p class="say">different people shared a court with you this year${W.partner_count ? `. ${W.partner_count} of them as your partner` : ''}.</p><img class="stk" src="${STK('11-cheers')}" alt="">` });
+
+  if (!short && W.streak && W.streak.wins >= 3) S.push({ bg:'#6BB6FF', lt:1, h:() => `<p class="k">On fire</p><p class="big" data-n="${W.streak.wins}">${W.streak.wins}</p><p class="say">wins in a row, from ${dateLong(W.streak.from)} to ${dateLong(W.streak.to)}.</p><img class="stk" src="${STK('17-golden-point')}" alt="">` });
+
+  const R = W.rating;
+  if (!short && R && R.start != null && R.now != null) {
+    const gain = R.now - R.start, peakGain = (R.peak || 0) - R.start;
+    const monthly = R.monthly || [], allAdv = monthly.length >= 3 && monthly.every(x => x.rating >= 7);
+    const chart = monthly.length >= 3 ? `<div class="spark" data-spark="1"></div><p class="small">${new Date(YEAR, monthly[0].month - 1).toLocaleDateString('en-GB',{month:'long'})} to ${new Date(YEAR, monthly[monthly.length - 1].month - 1).toLocaleDateString('en-GB',{month:'long'})}</p>` : '';
+    if (gain >= 0.01) S.push({ bg:'#1A2238', spark:monthly, h:() => `<p class="k">Your rating</p><p class="big">+${gain.toFixed(2)}</p><p class="say">Up from ${R.start.toFixed(2)} to ${R.now.toFixed(2)} this year.${allAdv ? ' Advanced level all year.' : ''}</p>${chart}` });
+    else if (peakGain >= 0.01) S.push({ bg:'#1A2238', spark:monthly, h:() => `<p class="k">Your rating</p><p class="big">${R.peak.toFixed(2)}</p><p class="say">Your peak, reached on ${dateLong(R.peak_on)}.${allAdv ? ' Advanced level all year.' : ''}</p>${chart}` });
+  }
+
+  const A = W.americano, B = W.box_league, K = W.knockout;
+  if (!short && (A.events || B.played || K.played)) {
+    const t = titles(W);
+    const tiles = [];
+    if (A.events) tiles.push([A.events, plural(A.events,'Americano played','Americanos played')]);
+    if (A.points) tiles.push([fmt(A.points), 'Americano points']);
+    if (A.hosted) tiles.push([A.hosted, plural(A.hosted,'Americano you hosted','Americanos you hosted')]);
+    if (B.played) tiles.push([B.won, plural(B.won,'Box League win','Box League wins')]);
+    if (K.played) tiles.push([K.won, plural(K.won,'knockout win','knockout wins')]);
+    S.push({ bg:'#4A90E2', h:() => `<p class="k">Competitions</p><p class="mid">${t.length ? esc(t.slice(0, 2).join(' and ')) : 'You came to compete'}</p><div class="tiles">${tiles.slice(0, 4).map(x => `<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><img class="stk" src="${STK('10-well-played')}" alt="">` });
+  }
+
+  const bd = W.badges || [];
+  if (!short && bd.length) {
+    const best = bd[0], fancy = best && (best.tier === 'platinum' || best.tier === 'gold');
+    S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Badges</p><p class="big" data-n="${bd.length}">${bd.length}</p><p class="say">${plural(bd.length,'badge','badges')} unlocked${fancy ? `, including the ${esc(best.tier)} ${esc(best.name)}` : ''}.</p><div class="badges">${bd.slice(0, 5).map(b => `<img src="images/wrapped/badges/${esc(b.icon)}.png" alt="${esc(b.name)}" onerror="this.remove()">`).join('')}</div>` });
+  }
+
+  const stats = [[fmt(played), plural(played,'match','matches')]];
+  if (!short) stats.push([fmt(hours), 'hours on court']);
+  if (W.sets.won) stats.push([fmt(W.sets.won), 'sets won']);
+  if (A.events) stats.push([A.events, plural(A.events,'Americano','Americanos')]);
+  if (W.bagels_served) stats.push([W.bagels_served, plural(W.bagels_served,'bagel served','bagels served')]);
+  if (bd.length) stats.push([bd.length, plural(bd.length,'badge','badges')]);
+  if (stats.length < 6 && W.people) stats.push([W.people, 'people played with']);
+  const cardHtml = foot => `<div class="who">${avatar(P.avatar_url, P.name)}<div><p class="k" style="opacity:1">My ${YEAR} on Padel Pals</p><p class="mid" style="font-size:24px">${esc(short ? 'Off the mark' : pe.title.replace(/^The /, ''))}</p></div></div><div class="grid">${stats.slice(0, 6).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="foot"><span>${foot}</span><img src="${STK('11-cheers')}" alt=""></div>`;
+  S.push({ bg:'#1A2238', card:1, cardHtml, h:() => `<div class="card">${cardHtml('padelpals.app')}</div><div class="acts"><button class="a1" type="button" data-act="share">Share</button><button class="a2" type="button" data-act="again">Watch again</button></div>` });
+  return S;
+}
+
+function drawSpark(el, monthly) {
+  if (!el || !monthly || monthly.length < 3) return;
+  const vals = monthly.map(x => x.rating), lo = Math.min(...vals) - 0.08, hi = Math.max(...vals) + 0.08;
+  const X = k => k / (vals.length - 1) * 100, Y = v => (1 - (v - lo) / (hi - lo)) * 100;
+  const pts = vals.map((v, k) => `${X(k).toFixed(2)},${Y(v).toFixed(2)}`).join(' ');
+  const pk = vals.indexOf(Math.max(...vals));
+  el.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 ${pts} 100,100" fill="rgba(246,201,21,.18)"/><polyline points="${pts}" fill="none" stroke="#F6C915" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="dot" style="left:${X(pk)}%;top:${Y(vals[pk])}%"></span><span class="tag" style="left:${Math.min(85, Math.max(15, X(pk)))}%;top:${Y(vals[pk])}%">Peak</span>`;
+}
+
+function showState(html) { phone.className = 'phone'; phone.style.background = '#1A2238'; phone.innerHTML = `${inApp() ? `<div class="top"><div class="x">${closeBtn()}</div></div>` : ''}<div class="state">${html}</div>`; }
+phone.addEventListener('click', e => { const b = e.target.closest('[data-act=close]'); if (b) closeApp(); });
+
+/* ---------- story player ---------- */
+function play(W) {
+  const S = buildSlides(W), P = W.player || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 7000;
+  let i = 0, t0 = 0, el = 0, paused = false, holding = false;
+  phone.innerHTML = `<div class="bars">${S.map(() => '<i><b></b></i>').join('')}</div><div class="top">${avatar(P.avatar_url, P.name, 'me')}<span>Padel Pals Wrapped ${YEAR}</span><div class="x"><button type="button" data-act="share">Share</button><button type="button" id="pause">Pause</button>${closeBtn()}</div></div><div id="stage"></div><button class="hit p" type="button" aria-label="Previous"></button><button class="hit n" type="button" aria-label="Next"></button>`;
+  const stage = phone.querySelector('#stage'), fills = [...phone.querySelectorAll('.bars b')], pb = phone.querySelector('#pause');
+  const setPause = p => { paused = p; pb.textContent = p ? 'Play' : 'Pause'; };
+  function count() {
+    if (reduce) return;
+    stage.querySelectorAll('[data-n]').forEach(n => { const to = +n.dataset.n, st = performance.now(); const step = now => { const p = Math.min(1, (now - st) / 900); n.textContent = fmt(Math.round(to * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  }
+  function show(k) {
+    i = Math.max(0, Math.min(S.length - 1, k)); const s = S[i];
+    phone.style.background = s.bg; phone.classList.toggle('lt', !!s.lt);
+    stage.innerHTML = `<section class="slide${s.lt ? ' lt' : ''}" aria-label="${i + 1} of ${S.length}">${s.h()}</section>`;
+    drawSpark(stage.querySelector('[data-spark]'), s.spark);
+    fills.forEach((b, j) => b.style.width = j < i ? '100%' : '0');
+    el = 0; t0 = performance.now(); count();
+    if (i === S.length - 1) setPause(true);
+  }
+  function tick(now) {
+    if (!paused && !holding && !document.querySelector('.sheet')) { el = now - t0; const p = Math.min(1, el / DUR); fills[i].style.width = (p * 100) + '%'; if (p >= 1 && i < S.length - 1) show(i + 1); }
+    else t0 = now - el;
+    requestAnimationFrame(tick);
+  }
+  phone.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('p')) show(i - 1);
+    else if (b.classList.contains('n')) show(i + 1);
+    else if (b.id === 'pause') setPause(!paused);
+    else if (b.dataset.act === 'again') { setPause(false); show(0); }
+    else if (b.dataset.act === 'share') share(S[i], P);
+  });
+  phone.addEventListener('pointerdown', e => { if (e.target.classList.contains('hit')) holding = true; });
+  addEventListener('pointerup', () => { holding = false; });
+  addEventListener('keydown', e => { if (document.querySelector('.sheet')) return; if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  setPause(reduce); show(0); requestAnimationFrame(tick);
+}
+
+/* ---------- sharing ---------- */
+async function render(slide, P) {
+  const body = slide.card ? `<div class="card">${slide.cardHtml('Get your ' + YEAR + ' Wrapped<br>in the Padel Pals app')}</div>` : `<div class="brand${slide.lt ? '' : ''}">${avatar(P.avatar_url, P.name)}My ${YEAR} on Padel Pals<span>padelpals.app</span></div><section class="slide${slide.lt ? ' lt' : ''}">${slide.h()}</section>`;
+  cap.innerHTML = `<div style="position:absolute;inset:0;background:${slide.bg};color:${slide.lt ? '#1A2238' : '#fff'}">${body}</div>`;
+  drawSpark(cap.querySelector('[data-spark]'), slide.spark);
+  await Promise.all([...cap.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  return window.htmlToImage.toPng(cap.firstElementChild, { pixelRatio: 3, width: 360, height: 640, cacheBust: true });
+}
+async function share(slide, P) {
+  const sh = document.createElement('div'); sh.className = 'sheet';
+  sh.innerHTML = `<div class="pic"><div class="spin" aria-hidden="true"></div></div><p class="hint">Making your picture…</p>`;
+  phone.appendChild(sh);
+  let url;
+  try { url = await render(slide, P); }
+  catch (e) { sh.innerHTML = `<div class="pic"><p class="say">Sorry, that picture didn't work. Try again in a moment.</p></div><div class="row2"><button class="no" type="button">Close</button></div>`; sh.querySelector('.no').onclick = () => sh.remove(); return; }
+  const text = `My ${YEAR} on Padel Pals. Get yours in the app: https://www.padelpals.app/wrapped.html`;
+  const ios = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.wrappedShare;
+  const android = window.PadelPalsWrapped && window.PadelPalsWrapped.share;
+  const blob = await (await fetch(url)).blob();
+  const file = new File([blob], `padel-pals-wrapped-${YEAR}.png`, { type: 'image/png' });
+  const webShare = navigator.canShare && navigator.canShare({ files: [file] });
+  sh.innerHTML = `<div class="pic"><img src="${url}" alt="Your Wrapped picture"></div><p class="hint">${ios || android || webShare ? 'This picture is what gets sent.' : 'Press and hold the picture to save it.'}</p><div class="row2"><button class="no" type="button">Done</button>${ios || android || webShare ? '<button class="go" type="button">Share</button>' : ''}</div>`;
+  sh.querySelector('.no').onclick = () => sh.remove();
+  const go = sh.querySelector('.go');
+  if (go) go.onclick = async () => {
+    try {
+      if (ios) window.webkit.messageHandlers.wrappedShare.postMessage({ image: url, text });
+      else if (android) window.PadelPalsWrapped.share(url, text);
+      else await navigator.share({ files: [file], text });
+    } catch (e) { /* the player closed the share sheet */ }
+  };
+}
+
+/* ---------- start ---------- */
+async function client() {
+  for (let n = 0; n < 60 && !(window.supabase && window.config && window.config.supabaseKey); n++) await new Promise(r => setTimeout(r, 80));
+  const cfg = window.config;
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const token = hash.get('access_token');
+  if (token) {
+    history.replaceState(null, '', location.pathname + location.search);
+    return { c: window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { headers: { Authorization: 'Bearer ' + token } } }), app: true };
+  }
+  const c = window.getOrCreateSupabaseClient ? window.getOrCreateSupabaseClient() : window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  const { data } = await c.auth.getSession();
+  return { c, signedIn: !!(data && data.session) };
+}
+
+async function start() {
+  let cx;
+  try { cx = await client(); } catch (e) { cx = null; }
+  if (!cx) return showState(`<p class="mid">Something went wrong</p><p class="say">Please try again in a moment.</p>`);
+  if (!cx.app && !cx.signedIn) {
+    try { sessionStorage.setItem('pp_after_auth', 'wrapped.html' + location.search); } catch (e) {}
+    return showState(`<img class="stk" src="${STK('08-game-on')}" alt=""><p class="mid">Your ${YEAR} Wrapped is ready</p><p class="say">Sign in with your Padel Pals account to see your year on court.</p><a class="cta" href="auth.html">Sign in</a>`);
+  }
+  const player = new URLSearchParams(location.search).get('player');
+  const { data, error } = await cx.c.rpc('get_my_wrapped', player ? { p_year: YEAR, p_player_id: player } : { p_year: YEAR });
+  if (error || !data) {
+    const expired = error && /jwt|token|sign in/i.test(error.message || '');
+    return showState(`<p class="mid">${expired ? 'Please sign in again' : 'We couldn\'t load your Wrapped'}</p><p class="say">${expired ? 'Close this and open Wrapped again from the app.' : 'Please try again in a moment.'}</p>`);
+  }
+  if (!data.matches || data.matches.played < 5) {
+    return showState(`<img class="stk" src="${STK('11-cheers')}" alt=""><p class="mid">Not much padel yet</p><p class="say">You've played ${data.matches ? data.matches.played : 0} ${plural(data.matches ? data.matches.played : 0,'match','matches')} on Padel Pals in ${YEAR}. Play 5 and your Wrapped unlocks.</p>`);
+  }
+  play(data);
+}
+start();
+}
+</script>
+</body>
+</html>
