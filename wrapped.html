@@ -133,6 +133,7 @@ const avatar = (url, name, cls) => url
   ? `<img class="av ${cls || ''}" src="${esc(url)}" alt="${esc(name)}" crossorigin="anonymous">`
   : `<div class="av ${cls || ''}" role="img" aria-label="${esc(name)}">${esc(initials(name))}</div>`;
 const plural = (n, one, many) => n === 1 ? one : many;
+const WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome|CriOS|Chromium|Android|Edg/.test(navigator.userAgent);
 const inApp = () => !!((window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.wrappedClose) || (window.PadelPalsWrapped && window.PadelPalsWrapped.close));
 const closeApp = () => { try { if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.wrappedClose) window.webkit.messageHandlers.wrappedClose.postMessage({}); else if (window.PadelPalsWrapped) window.PadelPalsWrapped.close(); } catch (e) {} };
 const closeBtn = () => inApp() ? '<button type="button" data-act="close" aria-label="Close">Close</button>' : '';
@@ -297,7 +298,19 @@ async function render(slide, P) {
   drawSpark(cap.querySelector('[data-spark]'), slide.spark);
   await Promise.all([...cap.querySelectorAll('img')].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  return window.htmlToImage.toPng(cap.firstElementChild, { pixelRatio: 3, width: 360, height: 640, cacheBust: true });
+  const node = cap.firstElementChild;
+  const opts = { pixelRatio: 3, width: 360, height: 640, cacheBust: true };
+  let url = await window.htmlToImage.toPng(node, opts);
+  // Safari and the in-app web views draw the picture before its photos and stickers have decoded,
+  // so draw again until the picture stops gaining detail.
+  if (WEBKIT && cap.querySelector('img')) {
+    for (let n = 0; n < 3; n++) {
+      const again = await window.htmlToImage.toPng(node, opts);
+      if (again.length <= url.length * 1.01) { if (again.length > url.length) url = again; break; }
+      url = again;
+    }
+  }
+  return url;
 }
 async function share(slide, P) {
   const sh = document.createElement('div'); sh.className = 'sheet';
