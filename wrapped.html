@@ -114,6 +114,27 @@ body{background:#0B0B0C;color:#fff;font:16px/1.4 Montserrat,Arial,Helvetica,sans
 .cap .slide>*{animation:none}
 .slide>.stk{transform-origin:65% 75%;animation:stkIn .7s cubic-bezier(.34,1.56,.64,1) .3s both,stkIdle 2.8s ease-in-out 1s infinite}
 .cap .slide>.stk{animation:none}
+/* end card */
+.ended .top{display:none}
+.slide>.card{top:calc(max(12px,env(safe-area-inset-top)) + 30px);left:18px;right:18px;bottom:124px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.card{isolation:isolate;gap:14px;padding:22px 20px 18px}
+.card .wm{position:absolute;right:-10px;bottom:70px;font-size:150px;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--navy);opacity:.07;z-index:-1;pointer-events:none}
+.card .ey{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0 0 2px;opacity:.75}
+.card .who .mid{font-size:24px}
+.card .grid{gap:8px;margin-top:0}
+.card .grid>div{background:rgba(26,34,56,.09);border-radius:14px;padding:10px 12px}
+.card .hl{display:grid;gap:8px}
+.card .hl>div{display:flex;align-items:center;gap:10px;min-width:0;background:var(--navy);color:#fff;border-radius:14px;padding:8px 12px}
+.card .hl>div>div{min-width:0}
+.card .hl .av,.card .hl .bi{width:36px;height:36px;flex:none;border-width:2px;font-size:13px;border-radius:50%}
+.card .hl small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+.card .hl b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .foot{align-items:center}
+.card .foot img{width:76px}
+.acts.end{flex-wrap:wrap;row-gap:4px}
+.acts.end .a3{flex:1;flex-basis:0}
+.acts .a4{order:2;flex-basis:100%;min-height:40px;background:none;color:#fff;font-weight:700;font-size:14px;opacity:.85}
+@media(max-height:720px){.slide>.card .hl{display:none}}
 /* slide transitions and end-card confetti */
 .phone{transition:background-color .45s ease}
 .slide.leave{animation:leave .32s ease both;pointer-events:none}
@@ -298,8 +319,10 @@ function buildSlides(W) {
   if (W.bagels_served) stats.push([W.bagels_served, plural(W.bagels_served,'bagel served','bagels served')]);
   if (bd.length) stats.push([bd.length, plural(bd.length,'badge','badges')]);
   if (stats.length < 6 && W.people) stats.push([W.people, 'people played with']);
-  const cardHtml = foot => `<div class="who">${avatar(P.avatar_url, P.name)}<div><p class="k" style="opacity:1">My ${YEAR} on Padel Pals</p><p class="mid" style="font-size:24px">${esc(short ? 'Off the mark' : pe.title.replace(/^The /, ''))}</p></div></div><div class="grid">${stats.slice(0, 6).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="foot"><span>${foot}</span><img src="${STK('11-cheers')}" alt=""></div>`;
-  S.push({ bg:'#1A2238', card:1, cardHtml, h:() => `<div class="card">${cardHtml('padelpals.app')}</div><div class="acts${inApp() ? ' two' : ''}"><button class="a1" type="button" data-act="share">Share</button><button class="a2" type="button" data-act="again">Watch again</button>${inApp() ? '<button class="a3" type="button" data-act="close">Done</button>' : ''}</div>` });
+  const bp = ps[0] && ps[0].played >= 3 ? ps[0] : null, tb = bd[0];
+  const hl = bp || tb ? `<div class="hl">${bp ? `<div>${avatar(bp.avatar_url, bp.name)}<div><small>Partner of the year</small><b>${esc(bp.name)}</b></div></div>` : ''}${tb ? `<div><img class="bi" src="images/wrapped/badges/${esc(tb.icon)}.png" alt=""><div><small>Top badge</small><b>${esc(tb.name)}</b></div></div>` : ''}</div>` : '';
+  const cardHtml = foot => `<span class="wm" aria-hidden="true">${YEAR}</span><div class="who">${avatar(P.avatar_url, P.name)}<div><p class="ey">My ${YEAR} on Padel Pals</p><p class="mid">${esc(short ? 'Off the mark' : pe.title.replace(/^The /, ''))}</p></div></div><div class="grid">${stats.slice(0, 6).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>${hl}<div class="foot"><span>${foot}</span><img src="${STK('11-cheers')}" alt=""></div>`;
+  S.push({ bg:'#1A2238', card:1, cardHtml, h:() => `<div class="card">${cardHtml('padelpals.app')}</div><div class="acts end"><button class="a1" type="button" data-act="share">Share</button>${inApp() ? '<button class="a3" type="button" data-act="close">Done</button>' : ''}<button class="a4" type="button" data-act="again">Watch again</button></div>` });
   return S;
 }
 
