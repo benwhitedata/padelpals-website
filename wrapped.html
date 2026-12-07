@@ -114,10 +114,40 @@ body{background:#0B0B0C;color:#fff;font:16px/1.4 Montserrat,Arial,Helvetica,sans
 .cap .slide>*{animation:none}
 .slide>.stk{transform-origin:65% 75%;animation:stkIn .7s cubic-bezier(.34,1.56,.64,1) .3s both,stkIdle 2.8s ease-in-out 1s infinite}
 .cap .slide>.stk{animation:none}
+/* slide content motion */
+.days span{transform-origin:50% 100%;animation:barUp .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--i,0)*.08s)}
+.days small{animation:fadeIn .3s ease both;animation-delay:calc(.75s + var(--i,0)*.08s)}
+.days .hi span{animation:barUp .6s cubic-bezier(.2,.8,.2,1) both,lightUp .45s ease both;animation-delay:calc(.35s + var(--i,0)*.08s),1.45s}
+.days .hi small{animation:fadeIn .3s ease both,pulse .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.75s + var(--i,0)*.08s),1.45s}
+.spark svg{animation:wipe 1.3s cubic-bezier(.45,0,.2,1) .4s both}
+.spark .dot{animation:dotPop .45s cubic-bezier(.34,1.56,.64,1) 1.65s both}
+.spark .tag{animation:tagPop .45s cubic-bezier(.34,1.56,.64,1) 1.8s both}
+.duo .av:first-child{animation:inL .7s cubic-bezier(.3,1.4,.5,1) .3s both}
+.duo .av+.av{animation:inR .7s cubic-bezier(.3,1.4,.5,1) .3s both}
+.rows .row{animation:rowIn .45s ease both;animation-delay:calc(1.1s + var(--i,0)*.12s)}
+.badges>div{animation:dropIn .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.5s + var(--i,0)*.15s)}
+.badges>div:first-child{position:relative}
+.badges>div:first-child::after{content:"";position:absolute;left:0;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%) no-repeat;background-size:300% 100%;animation:shine 3s ease-in-out 1.6s infinite both}
+.tile{animation:tilePop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.45s + var(--i,0)*.12s)}
+.cap .slide *,.cap .slide *::after{animation:none!important}
+.cap .badges>div:first-child::after{display:none}
+@keyframes barUp{from{transform:scaleY(0)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes lightUp{from{background:rgba(26,34,56,.25)}to{background:var(--navy)}}
+@keyframes pulse{0%{scale:1}50%{scale:1.35}100%{scale:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes dotPop{from{transform:translate(-50%,-50%) scale(0)}}
+@keyframes tagPop{from{opacity:0;transform:translate(-50%,-110%) scale(.6)}}
+@keyframes inL{0%{opacity:0;transform:translateX(-90px)}100%{opacity:1;transform:none}}
+@keyframes inR{0%{opacity:0;transform:translateX(90px)}100%{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateX(28px)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-22px) scale(.9)}}
+@keyframes shine{0%{background-position:100% 0}35%,100%{background-position:0 0}}
+@keyframes tilePop{from{opacity:0;transform:scale(.8)}}
 @keyframes stkIn{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(-4deg)}}
 @keyframes stkIdle{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.07) rotate(4deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.slide>*,.slide>.stk{animation:none}.spin{animation-duration:3s}}
+@media(prefers-reduced-motion:reduce){.slide>*,.slide>.stk,.slide *,.slide *::after{animation:none!important}.spin{animation-duration:3s}}
 </style>
 </head>
 <body>
@@ -205,13 +235,13 @@ function buildSlides(W) {
 
   if (!short) S.push({ bg:'#6BB6FF', lt:1, h:() => {
     const wd = W.by_weekday, mx = Math.max(1, ...wd);
-    return `<p class="k">Your padel personality</p><p class="mid">${esc(pe.title)}</p><p class="say">${pe.day}s were your day, and ${pe.hour} was your hour.</p><div class="days" role="img" aria-label="Matches by day of the week">${wd.map((n, i) => { const h = Math.max(4, n / mx * 82); return `<div class="${n === mx ? 'hi' : ''}"><div class="tr"><span style="height:${h}%"></span><small style="bottom:${h}%">${n}</small></div>${DAYS[i][0]}</div>`; }).join('')}</div>${pe.second ? `<p class="small push">${pe.second}s came a close second.</p>` : ''}`;
+    return `<p class="k">Your padel personality</p><p class="mid">${esc(pe.title)}</p><p class="say">${pe.day}s were your day, and ${pe.hour} was your hour.</p><div class="days" role="img" aria-label="Matches by day of the week">${wd.map((n, i) => { const h = Math.max(4, n / mx * 82); return `<div class="${n === mx ? 'hi' : ''}" style="--i:${i}"><div class="tr"><span style="height:${h}%"></span><small style="bottom:${h}%">${n}</small></div>${DAYS[i][0]}</div>`; }).join('')}</div>${pe.second ? `<p class="small push">${pe.second}s came a close second.</p>` : ''}`;
   }});
 
   if (!short && W.sets.total > 0) {
     const gUp = W.games.won - W.games.lost;
-    const second = gUp > 0 ? `<div class="tile"><b>+${fmt(gUp)}</b><span>more games won than lost</span></div>` : `<div class="tile"><b>${fmt(m.won)}</b><span>${plural(m.won,'match','matches')} won</span></div>`;
-    S.push({ bg:'#1A2238', h:() => `<p class="k">Sets and games</p><p class="big" data-n="${W.sets.won}">${fmt(W.sets.won)}</p><p class="say">sets won out of ${fmt(W.sets.total)}.</p><div class="tiles"><div class="tile"><b>${fmt(W.games.won)}</b><span>games won</span></div>${second}</div><img class="stk" src="${STK('09-good-shot')}" alt="">` });
+    const second = gUp > 0 ? `<div class="tile" style="--i:1"><b data-n="${gUp}" data-pre="+" data-d="570">+${fmt(gUp)}</b><span>more games won than lost</span></div>` : `<div class="tile" style="--i:1"><b data-n="${m.won}" data-d="570">${fmt(m.won)}</b><span>${plural(m.won,'match','matches')} won</span></div>`;
+    S.push({ bg:'#1A2238', h:() => `<p class="k">Sets and games</p><p class="big" data-n="${W.sets.won}">${fmt(W.sets.won)}</p><p class="say">sets won out of ${fmt(W.sets.total)}.</p><div class="tiles"><div class="tile"><b data-n="${W.games.won}" data-d="450">${fmt(W.games.won)}</b><span>games won</span></div>${second}</div><img class="stk" src="${STK('09-good-shot')}" alt="">` });
   }
 
   if (!short && W.bagels_served > 0) S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Fresh out the oven</p><p class="big" data-n="${W.bagels_served}">${W.bagels_served}</p><p class="say">${plural(W.bagels_served,'bagel','bagels')} served. Six games to love${W.bagels_served > 1 ? `, ${W.bagels_served} times` : ''}.</p><img class="stk" src="${STK('28-bagel')}" alt="">` });
@@ -219,7 +249,7 @@ function buildSlides(W) {
   const ps = W.partners || [];
   if (ps.length) {
     const p = ps[0], rest = ps.slice(1, 4);
-    S.push({ bg:'#4A90E2', h:() => `<p class="k">Your best partner</p><div class="duo">${avatar(P.avatar_url, P.name)}${avatar(p.avatar_url, p.name)}</div><p class="mid">${esc(p.name)}</p><p class="say">${p.played} ${plural(p.played,'match','matches')} side by side${p.won ? `, ${p.won} of them won` : ''}.${p.faced >= 10 ? ` You also faced each other ${p.faced} times. Friends and rivals.` : ''}</p>${rest.length ? `<div class="rows">${rest.map(o => `<div class="row">${avatar(o.avatar_url, o.name)}<span class="nm">${esc(o.name)}</span><em>${o.played >= 8 ? `${o.won} ${plural(o.won,'win','wins')} from ${o.played}` : `${o.played} together`}</em></div>`).join('')}</div>` : ''}` });
+    S.push({ bg:'#4A90E2', h:() => `<p class="k">Your best partner</p><div class="duo">${avatar(P.avatar_url, P.name)}${avatar(p.avatar_url, p.name)}</div><p class="mid">${esc(p.name)}</p><p class="say">${p.played} ${plural(p.played,'match','matches')} side by side${p.won ? `, ${p.won} of them won` : ''}.${p.faced >= 10 ? ` You also faced each other ${p.faced} times. Friends and rivals.` : ''}</p>${rest.length ? `<div class="rows">${rest.map((o, j) => `<div class="row" style="--i:${j}">${avatar(o.avatar_url, o.name)}<span class="nm">${esc(o.name)}</span><em>${o.played >= 8 ? `${o.won} ${plural(o.won,'win','wins')} from ${o.played}` : `${o.played} together`}</em></div>`).join('')}</div>` : ''}` });
   }
 
   if (!short && W.people > 0) S.push({ bg:'#2A3990', h:() => `<p class="k">${W.people < 10 ? 'Your tight-knit crew' : 'Your crowd'}</p><p class="big" data-n="${W.people}">${W.people}</p><p class="say">different people shared a court with you this year${W.partner_count ? `. ${W.partner_count} of them as your partner` : ''}.</p><img class="stk" src="${STK('11-cheers')}" alt="">` });
@@ -244,13 +274,13 @@ function buildSlides(W) {
     if (A.hosted) tiles.push([A.hosted, plural(A.hosted,'Americano you hosted','Americanos you hosted')]);
     if (B.played) tiles.push([B.won, plural(B.won,'Box League win','Box League wins')]);
     if (K.played) tiles.push([K.won, plural(K.won,'knockout win','knockout wins')]);
-    S.push({ bg:'#4A90E2', h:() => `<p class="k">Competitions</p><p class="mid">${t.length ? esc(t.slice(0, 2).join(' and ')) : 'You came to compete'}</p><div class="tiles">${tiles.slice(0, 4).map(x => `<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><img class="stk" src="${STK('10-well-played')}" alt="">` });
+    S.push({ bg:'#4A90E2', h:() => `<p class="k">Competitions</p><p class="mid">${t.length ? esc(t.slice(0, 2).join(' and ')) : 'You came to compete'}</p><div class="tiles">${tiles.slice(0, 4).map((x, j) => `<div class="tile" style="--i:${j}"><b${/^\d[\d,]*$/.test(String(x[0])) ? ` data-n="${String(x[0]).replace(/,/g, '')}" data-d="${450 + j * 120}"` : ''}>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><img class="stk" src="${STK('10-well-played')}" alt="">` });
   }
 
   const bd = W.badges || [];
   if (!short && bd.length) {
     const best = bd[0], fancy = best && (best.tier === 'platinum' || best.tier === 'gold');
-    S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Badges</p><p class="big" data-n="${bd.length}">${bd.length}</p><p class="say">${plural(bd.length,'badge','badges')} unlocked${fancy ? `, including the ${esc(best.tier)} ${esc(best.name)}` : ''}.</p><div class="badges">${bd.slice(0, 4).map(b => `<div><img src="images/wrapped/badges/${esc(b.icon)}.png" alt="" onerror="this.style.visibility='hidden'"><p class="say" style="margin:0"><b>${esc(b.name)}</b><span>${esc(badgeWhy(b))}</span></p></div>`).join('')}</div>${bd.length > 4 ? `<p class="small">And ${bd.length - 4} more.</p>` : ''}` });
+    S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Badges</p><p class="big" data-n="${bd.length}">${bd.length}</p><p class="say">${plural(bd.length,'badge','badges')} unlocked${fancy ? `, including the ${esc(best.tier)} ${esc(best.name)}` : ''}.</p><div class="badges">${bd.slice(0, 4).map((b, j) => `<div style="--i:${j}"><img src="images/wrapped/badges/${esc(b.icon)}.png" alt="" onerror="this.style.visibility='hidden'"><p class="say" style="margin:0"><b>${esc(b.name)}</b><span>${esc(badgeWhy(b))}</span></p></div>`).join('')}</div>${bd.length > 4 ? `<p class="small">And ${bd.length - 4} more.</p>` : ''}` });
   }
 
   const stats = [[fmt(played), plural(played,'match','matches')]];
@@ -290,7 +320,7 @@ function play(W) {
   const setPause = p => { paused = p; pb.textContent = p ? 'Play' : 'Pause'; };
   function count() {
     if (reduce) return;
-    stage.querySelectorAll('[data-n]').forEach(n => { const to = +n.dataset.n, st = performance.now(); const step = now => { const p = Math.min(1, (now - st) / 900); n.textContent = fmt(Math.round(to * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+    stage.querySelectorAll('[data-n]').forEach(n => { const to = +n.dataset.n, pre = n.dataset.pre || '', st = performance.now() + (+n.dataset.d || 0); const step = now => { const p = Math.max(0, Math.min(1, (now - st) / 900)); n.textContent = pre + fmt(Math.round(to * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
   }
   function show(k) {
     i = Math.max(0, Math.min(S.length - 1, k)); const s = S[i];
