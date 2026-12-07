@@ -68,8 +68,11 @@ body{background:#0B0B0C;color:#fff;font:16px/1.4 Montserrat,Arial,Helvetica,sans
 .lt .tile{background:rgba(26,34,56,.08)}
 .tile b{display:block;font-size:28px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .tile span{font-size:13px;font-weight:600;opacity:.9}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.badges img{width:64px;height:64px;border-radius:50%}
+.badges{display:grid;gap:10px;margin-top:10px}
+.badges>div{display:flex;align-items:center;gap:12px;min-width:0}
+.badges img{width:48px;height:48px;border-radius:50%;flex:none}
+.badges b{display:block;font-size:16px;font-weight:800;line-height:1.15}
+.badges span{display:block;font-size:13px;font-weight:600;line-height:1.25;opacity:.8}
 .card{position:absolute;inset:calc(max(12px,env(safe-area-inset-top)) + 64px) 22px 80px;border-radius:22px;background:var(--gold);color:var(--navy);padding:20px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .card .who{display:flex;align-items:center;gap:12px}
 .card .who .av{width:64px;height:64px;font-size:24px;border:3px solid var(--navy);background:#fff}
@@ -154,6 +157,22 @@ function persona(W) {
   return { title: `The ${day} ${scored[0][0]}`, day, second, hour: hourLabel(peakHour) };
 }
 
+const BADGE_WHY = {
+  badge_regular_matches_bronze: 'Your first match', badge_regular_matches_silver: '20 matches played in total',
+  badge_regular_matches_gold: '100 matches played in total', badge_regular_matches_platinum: '200 matches played in total',
+  badge_wins_any_silver: '10 wins in total', badge_partnership_gold: '10 matches with the same partner',
+  badge_rivalry_gold: '10 matches against the same opponent', badge_underdog_silver: '5 wins against a higher-rated pair',
+  badge_flat_track_bully_bronze: '10 wins against a pair rated 1.0 lower', badge_rating_bronze: 'Your first match rating',
+  badge_rating_silver: 'Reached a 5.0 rating', badge_rating_gold: 'Reached a 7.0 rating',
+  badge_box_played_bronze: 'Your first Box League match', badge_box_played_silver: '10 Box League matches',
+  badge_box_wins_bronze: 'Your first Box League win', badge_box_season_wins_gold: 'Finished top of your box',
+  badge_bracket_played_bronze: 'Your first knockout match', badge_bracket_played_silver: '10 knockout matches',
+  badge_bracket_wins_bronze: 'Won a knockout match', badge_bracket_tournament_wins_gold: 'Won a knockout tournament',
+  badge_americano_sessions_bronze: 'Your first Americano', badge_americano_sessions_silver: '10 Americanos played',
+  badge_americano_wins_bronze: 'Your first Americano round win', badge_americano_tournament_wins_gold: 'Finished first in an Americano'
+};
+const badgeWhy = b => BADGE_WHY[b.icon] || b.description || '';
+
 function titles(W) {
   const t = [], icons = (W.badges || []).map(b => b.icon || '');
   if (icons.some(i => i.includes('americano_tournament_wins'))) t.push('Americano Champion');
@@ -227,7 +246,7 @@ function buildSlides(W) {
   const bd = W.badges || [];
   if (!short && bd.length) {
     const best = bd[0], fancy = best && (best.tier === 'platinum' || best.tier === 'gold');
-    S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Badges</p><p class="big" data-n="${bd.length}">${bd.length}</p><p class="say">${plural(bd.length,'badge','badges')} unlocked${fancy ? `, including the ${esc(best.tier)} ${esc(best.name)}` : ''}.</p><div class="badges">${bd.slice(0, 5).map(b => `<img src="images/wrapped/badges/${esc(b.icon)}.png" alt="${esc(b.name)}" onerror="this.remove()">`).join('')}</div>` });
+    S.push({ bg:'#F6C915', lt:1, h:() => `<p class="k">Badges</p><p class="big" data-n="${bd.length}">${bd.length}</p><p class="say">${plural(bd.length,'badge','badges')} unlocked${fancy ? `, including the ${esc(best.tier)} ${esc(best.name)}` : ''}.</p><div class="badges">${bd.slice(0, 4).map(b => `<div><img src="images/wrapped/badges/${esc(b.icon)}.png" alt="" onerror="this.style.visibility='hidden'"><p class="say" style="margin:0"><b>${esc(b.name)}</b><span>${esc(badgeWhy(b))}</span></p></div>`).join('')}</div>${bd.length > 4 ? `<p class="small">And ${bd.length - 4} more.</p>` : ''}` });
   }
 
   const stats = [[fmt(played), plural(played,'match','matches')]];
